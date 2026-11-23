@@ -4397,17 +4397,17 @@
     "name": "Tom Clancy's H.A.W.X",
     "titleId": "55530816",
     "artwork": "55530816",
-    "onlyLocal": "partial",
+    "public": "working",
     "systemlink": "working",
-    "comments": "Fails to create Xbox Live session on Heroku.\n\nSystemlink works without a server."
+    "comments": "Systemlink works without a server."
   },
   {
     "name": "Tom Clancy's H.A.W.X 2",
     "titleId": "55530848",
     "artwork": "55530848",
-    "onlyLocal": "partial",
+    "public": "working",
     "systemlink": "working",
-    "comments": "Fails to create Xbox Live session on Heroku.\n\nSystemlink works without a server."
+    "comments": "Systemlink works without a server."
   },
   {
     "name": "Tom Clancy's Rainbow Six: Vegas",
