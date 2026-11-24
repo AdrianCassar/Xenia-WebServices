@@ -1242,8 +1242,7 @@
     "name": "Duke Nukem Forever",
     "titleId": "5454084E",
     "artwork": "5454084E",
-    "public": "working",
-    "comments": "Requires a mutator to be selected."
+    "public": "working"
   },
   {
     "name": "Dungeon Defenders",
