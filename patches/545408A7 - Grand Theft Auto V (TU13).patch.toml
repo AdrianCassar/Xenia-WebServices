@@ -4,26 +4,50 @@ hash = "829BD9C4A5B1F3C0" # default.xex
 #media_id = "79E465C5"
 
 [[patch]]
-    name = "Fix Beta Crash"
-    desc = "This patch is a workaround for the protect_zero requirment. This patch will also get beta working on console, you may need to uninstall unsupported DLCs."
+    name = "Online Beta"
+    desc = "Skips mounting update:/update.rpf to access GTA Online beta, works on console as well. Note you may need to uninstall unsupported DLCs."
     author = "Adrian, Byrom"
     is_enabled = false
 
+    # Skip mounting update:/update.rpf (beq -> b)
+    [[patch.be32]]
+        address = 0x829ab00c
+        value = 0x48000044
+
+    # Double the Building pool size, the disc gameconfig.xml is too small without update.rpf (mr r4, r3 -> slwi r4, r3, 1)
+    [[patch.be32]]
+        address = 0x829b0460
+        value = 0x5464083c
+
+    # Break the registration of script native 0x0D4F845D (handler sub_82DFAFE0) (addi r4 -> li r3, 0)
     [[patch.be32]]
         address = 0x82e4a424
         value = 0x38600000
 
+    # Skip a shader pass call (bl sub_8328AE90 -> li r3, 0)
     [[patch.be32]]
         address = 0x82916cD8
         value = 0x38600000
 
+    # Trap stub
     [[patch.be32]]
         address = 0x83206c18
         value = 0x60000000
 
+    # Trap when the GTAOnline audio bank is missing
     [[patch.be32]]
         address = 0x8272e3b4
         value = 0x60000000
+
+[[patch]]
+    name = "Skip Intro Logos"
+    author = "illusion, Adrian"
+    is_enabled = false
+
+    # Start the loading screen in state 0 instead of 1 (rockstar_logos movie) (li r3, 1 -> li r3, 0)
+    [[patch.be32]]
+        address = 0x825556f8
+        value = 0x38600000
 
 [[patch]]
     name = "60 FPS"
@@ -32,5 +56,4 @@ hash = "829BD9C4A5B1F3C0" # default.xex
 
     [[patch.be32]]
         address = 0x82095640
-        # value = 0x3c23d70a    # 50 FPS
         value = 0x3c000000      # 60 FPS
