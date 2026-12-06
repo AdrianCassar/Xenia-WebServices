@@ -8,7 +8,7 @@ import PersistenceSettings from 'src/infrastructure/persistence/settings/Persist
 import compression from 'compression';
 import helmet from 'helmet';
 import { Request, Response, NextFunction } from 'express';
-import { ConsoleLogger } from '@nestjs/common';
+import { ConsoleLogger, VersioningType } from '@nestjs/common';
 import fs from 'fs';
 import { join } from 'path';
 
@@ -30,6 +30,19 @@ async function bootstrap() {
   const Heroku_Nginx_enabled = envs.heroku_nginx == 'true';
   const Nginx_enabled = envs.nginx == 'true';
   const XStorage_enabled = envs.xstorage == 'true';
+
+  app.enableVersioning({ type: VersioningType.URI, defaultVersion: '1' });
+
+  const legacyApiPaths =
+    /^\/(players|title|leaderboards|xstorage|sessions|whoami|DeleteSessions)(\/|\?|$)/i;
+
+  app.use((req: Request, _res: Response, next: NextFunction) => {
+    if (legacyApiPaths.test(req.url)) {
+      req.url = '/v1' + req.url;
+    }
+
+    next();
+  });
 
   if (Swagger_enabled) {
     const config = new DocumentBuilder()

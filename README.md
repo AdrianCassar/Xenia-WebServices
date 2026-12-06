@@ -67,7 +67,7 @@ Settings are read from environment variables or the `.env` file:
 | `SSL`          | `false`                        | Upgrade insecure requests on the frontend when served over HTTPS.  |
 | `nginx`        | `false`                        | Trust proxy headers when running behind Nginx.                      |
 | `heroku_nginx` | `false`                        | Listen on the Heroku Nginx buildpack socket instead of a port.      |
-| `xstorage`     | `false`                        | Enable the `/xstorage` title and user storage endpoints.            |
+| `xstorage`     | `false`                        | Enable the `/v1/xstorage` title and user storage endpoints.         |
 
 ## License
 

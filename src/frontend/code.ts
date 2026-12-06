@@ -188,7 +188,7 @@ async function refreshSessionTable(): Promise<void> {
   let sessionData: SessionsResponse;
 
   try {
-    const response = await fetch(window.origin + '/sessions');
+    const response = await fetch(window.origin + '/v1/sessions');
 
     if (!response.ok) {
       throw new Error(`Error ${response.status}`);
