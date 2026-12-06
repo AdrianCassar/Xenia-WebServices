@@ -1,8 +1,15 @@
-import { Controller, Post, Body, ConsoleLogger } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Body,
+  ConsoleLogger,
+  BadRequestException,
+} from '@nestjs/common';
 import { QueryBus } from '@nestjs/cqrs';
 import { ApiTags } from '@nestjs/swagger';
 import {
   EnumerateLeaderboardsDto,
+  EnumerateLeaderboardsType,
   EstimateRankDto,
   ReadLeaderboardsDto,
 } from 'src/infrastructure/persistence/dtos/ReadLeaderboardsDto';
@@ -29,6 +36,14 @@ export class LeaderboardsController {
   async readStats(
     @Body() request: ReadLeaderboardsDto,
   ): Promise<LeaderboardsResponseDto> {
+    if (
+      typeof request?.title_id !== 'string' ||
+      !Array.isArray(request.players) ||
+      !Array.isArray(request.leaderboards)
+    ) {
+      throw new BadRequestException('Malformed read stats request.');
+    }
+
     return await this.queryBus.execute(new ReadLeaderboardsQuery(request));
   }
 
@@ -37,6 +52,15 @@ export class LeaderboardsController {
   async enumerateStats(
     @Body() request: EnumerateLeaderboardsDto,
   ): Promise<LeaderboardsResponseDto> {
+    if (
+      typeof request?.title_id !== 'string' ||
+      !Array.isArray(request.leaderboards) ||
+      (request.type === EnumerateLeaderboardsType.Xuid &&
+        typeof request.xuid !== 'string')
+    ) {
+      throw new BadRequestException('Malformed enumerate stats request.');
+    }
+
     return await this.queryBus.execute(new EnumerateLeaderboardsQuery(request));
   }
 
@@ -45,6 +69,13 @@ export class LeaderboardsController {
   async estimateRank(
     @Body() request: EstimateRankDto,
   ): Promise<EstimateRankResponseDto> {
+    if (
+      typeof request?.title_id !== 'string' ||
+      !Array.isArray(request.requests)
+    ) {
+      throw new BadRequestException('Malformed estimate rank request.');
+    }
+
     return await this.queryBus.execute(new EstimateRankQuery(request));
   }
 }
