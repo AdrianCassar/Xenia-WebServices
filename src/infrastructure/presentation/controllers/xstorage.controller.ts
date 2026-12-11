@@ -14,7 +14,7 @@ import {
 import { Request, Response } from 'express';
 import { CommandBus } from '@nestjs/cqrs';
 import { ApiParam, ApiTags } from '@nestjs/swagger';
-import path, { join, normalize } from 'path';
+import path, { join, normalize, sep } from 'path';
 import fg, { Entry } from 'fast-glob';
 import PersistenceSettings from 'src/infrastructure/persistence/settings/PersistenceSettings';
 import { XStorageUploadCommand } from 'src/application/commands/XStorageUploadCommand';
@@ -109,7 +109,7 @@ export class XStorageController {
   xstorage_root: string = normalize('./src/xstorage');
 
   SanitizePath(path: string) {
-    let new_path = path.replace('\\', '/').replace('../', '');
+    let new_path = path.replaceAll('\\', '/');
 
     if (
       path == '**' ||
@@ -123,7 +123,10 @@ export class XStorageController {
 
     const safe_path = join(this.xstorage_root, normalize(new_path));
 
-    if (!safe_path.startsWith(this.xstorage_root)) {
+    if (
+      safe_path != this.xstorage_root &&
+      !safe_path.startsWith(this.xstorage_root + sep)
+    ) {
       return join(this.xstorage_root, 'title');
     }
 
@@ -436,10 +439,12 @@ export class XStorageController {
     @Param('titleId') titleId: string,
     @Param('file') file: string,
   ) {
-    const absolute_path = join(
-      this.xstorage_root,
-      `/user/${xuid}/title/${titleId}/${file}`,
-    );
+    if (this.envs.xstorage == 'false') {
+      throw new ForbiddenException('XStorage support is disabled on backend!');
+    }
+
+    const location = `/user/${xuid}/title/${titleId}/${file}`;
+    const absolute_path = this.SanitizePath(location);
 
     await this.commandBus.execute(new XStorageDeleteCommand(absolute_path));
   }
@@ -588,6 +593,15 @@ export class XStorageController {
     @Param('directory') directory: string,
     @Body() request: XStorageEnumerateRequest,
   ): Promise<XStorageEnumerateResponse> {
+    if (/[{}[\]()!]/.test(directory)) {
+      const empty_response: XStorageEnumerateResponse = {
+        items: [],
+        total_num_items: 0,
+      };
+
+      return empty_response;
+    }
+
     const location = `${directory}`;
     const absolute_path = this.SanitizePath(location);
     const posix_absolute_path = absolute_path.replaceAll(
