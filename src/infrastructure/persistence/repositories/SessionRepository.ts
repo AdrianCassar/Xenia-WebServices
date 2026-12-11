@@ -105,18 +105,6 @@ export default class SessionRepository implements ISessionRepository {
     return this.sessionDomainMapper.mapToDomainModel(session);
   }
 
-  public async findByPlayer(xuid: Xuid) {
-    const session = await this.SessionModel.findOne({
-      [`players.${xuid.value}`]: true,
-    });
-
-    if (!session) {
-      return undefined;
-    }
-
-    return this.sessionDomainMapper.mapToDomainModel(session);
-  }
-
   public async findAdvertisedSessions(
     titleId: TitleId,
     searcher_xuid: Xuid | undefined,
