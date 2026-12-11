@@ -109,6 +109,15 @@ h1 {
     color: #fff;
 }
 
+/* Footnotes */
+
+.data-note {
+    margin: 12px 2px 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
 /* Mark links that leave the site. */
 .nav a[target="_blank"]::after {
     content: '↗';
