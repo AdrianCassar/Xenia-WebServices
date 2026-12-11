@@ -3,6 +3,7 @@ import {
   Post,
   Body,
   NotFoundException,
+  BadRequestException,
   ConsoleLogger,
   Get,
 } from '@nestjs/common';
@@ -94,6 +95,10 @@ export class PlayerController {
     @Body() request: FindPlayerRequest,
   ): Promise<PlayerResponse> {
     // this.logger.verbose('\n' + JSON.stringify(request, null, 2));
+
+    if (!request?.hostAddress) {
+      throw new BadRequestException('hostAddress is required.');
+    }
 
     const player = await this.queryBus.execute(
       new FindPlayerQuery(new IpAddress(request.hostAddress)),
