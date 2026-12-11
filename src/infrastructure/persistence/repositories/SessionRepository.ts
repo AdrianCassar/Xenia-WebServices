@@ -36,7 +36,10 @@ export default class SessionRepository implements ISessionRepository {
         id: session.id.value,
         titleId: session.titleId.toString(),
       },
-      this.sessionPersistenceMapper.mapToDataModel(session, new Date()),
+      {
+        $set: this.sessionPersistenceMapper.mapToDataModel(session, new Date()),
+        $setOnInsert: { createdAt: session.createdAt ?? new Date() },
+      },
       {
         upsert: true,
         returnDocument: 'after',

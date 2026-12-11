@@ -43,6 +43,8 @@ export class Session {
   migration: string;
   @Prop({ required: false })
   xlast_src: string;
+  @Prop({ type: Date, required: false })
+  createdAt?: Date;
 
   // How long until Mongodb will automatically delete the document from the collection.
   // Mongodb will check every minute.

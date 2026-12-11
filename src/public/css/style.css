@@ -388,6 +388,39 @@ h1 {
     }
 }
 
+.players {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.duration {
+    display: flex;
+    align-items: center;
+    align-self: flex-end;
+    gap: 5px;
+    margin-top: auto;
+    padding-top: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Trim the line box to the digits so the icon centres on them, not on the
+   font's ascender/descender space */
+.duration span {
+    text-box: trim-both cap alphabetic;
+}
+
+.duration svg {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
 .players-header {
     display: flex;
     align-items: baseline;

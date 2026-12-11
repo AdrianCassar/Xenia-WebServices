@@ -387,6 +387,7 @@ export class AggregateSessionCommandHandler implements ICommandHandler<Aggregate
         host_presence: HOST_PRESENCE_STRING,
         host_gamertag: HOST_GAMERTAG,
         host_xuid: HOST_XUID?.value,
+        created_at: session.createdAt?.toISOString(),
       };
 
       titles['Titles'][index]['sessions'].push(data);

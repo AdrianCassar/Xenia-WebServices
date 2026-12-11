@@ -94,6 +94,14 @@ function renderSession(titleInfo: TitleSessions, session: SessionInfo): string {
   const HOST_PRESENCE = session.host_presence;
   const HOST_XUID = session.host_xuid;
 
+  const created_at = session.created_at ? Date.parse(session.created_at) : NaN;
+  const duration_html = Number.isNaN(created_at)
+    ? ''
+    : `<div class="duration" title="Session duration">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span class="session-duration" data-created-at="${created_at}">${formatDuration(Date.now() - created_at)}</span>
+      </div>`;
+
   const players = Array.isArray(session.players) ? session.players : [];
   const player_count = players.length || 1;
   const fill = session.total
@@ -124,11 +132,15 @@ function renderSession(titleInfo: TitleSessions, session: SessionInfo): string {
           <span class="chip">Media ID <b>${escapeHtml(MediaID_Text)}</b></span>
           <span class="chip">Version <b>${escapeHtml(Version_Text)}</b></span>
         </div>
-        ${HOST_XUID ? `<button class="copy-xuid-btn" data-xuid="${escapeHtml(HOST_XUID)}">
+        ${
+          HOST_XUID
+            ? `<button class="copy-xuid-btn" title="Copy XUID" data-xuid="${escapeHtml(HOST_XUID)}">
           <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
           <svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          <span class="label">Copy XUID</span>
-        </button>` : ''}
+          <span class="label">XUID</span>
+        </button>`
+            : ''
+        }
       </div>
     </div>
     <div class="players">
@@ -138,6 +150,7 @@ function renderSession(titleInfo: TitleSessions, session: SessionInfo): string {
       </div>
       <div class="slot-track"><div class="slot-bar" style="width: ${fill}%"></div></div>
       <ul class="player-list">${player_items}</ul>
+      ${duration_html}
     </div>
   </article>`;
 }
@@ -246,6 +259,42 @@ function formatUTCToDDHHMMSS(ms: number): string {
   return `${days}d ${hh}:${mm}:${ss}`;
 }
 
+// Compact elapsed time: "45s", "12m 05s", "3h 07m", "2d 04h"
+function formatDuration(ms: number): string {
+  const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  const pad = (n: number) => n.toString().padStart(2, '0');
+
+  if (days) {
+    return `${days}d ${pad(hours)}h`;
+  }
+
+  if (hours) {
+    return `${hours}h ${pad(minutes)}m`;
+  }
+
+  if (minutes) {
+    return `${minutes}m ${pad(seconds)}s`;
+  }
+
+  return `${seconds}s`;
+}
+
+function updateSessionDurations(): void {
+  document
+    .querySelectorAll<HTMLElement>('.session-duration[data-created-at]')
+    .forEach((element) => {
+      const created_at = Number(element.dataset.createdAt);
+
+      if (!Number.isNaN(created_at)) {
+        element.textContent = formatDuration(Date.now() - created_at);
+      }
+    });
+}
+
 function updateUptime(): void {
   if (serverStartTime) {
     const diffMs = Date.now() - serverStartTime.getTime();
@@ -295,6 +344,7 @@ function refreshTimer(): void {
     setText('countdown', `Refreshing in ${Math.ceil(remaining / 1000)}s`);
     updateRefreshBar(remaining);
     updateUptime();
+    updateSessionDurations();
   }
 
   // Tick on the deadline's second boundaries so the text changes with the bar

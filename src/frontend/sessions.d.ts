@@ -19,6 +19,7 @@ interface SessionInfo {
   host_presence: string;
   host_gamertag: string;
   host_xuid?: string;
+  created_at?: string;
 }
 
 interface TitleSessions {

@@ -33,6 +33,7 @@ interface SessionProps {
   properties: Array<Property>;
   migration?: SessionId;
   xlast_src?: string;
+  createdAt?: Date;
 }
 
 interface CreateProps {
@@ -378,6 +379,10 @@ export default class Session {
 
   get xlast_src() {
     return this.props.xlast_src;
+  }
+
+  get createdAt() {
+    return this.props.createdAt;
   }
 
   GetXLastSource(): XboxLiveSubmissionProjectXML {
