@@ -828,6 +828,8 @@ h1 {
 }
 
 .game-cell .chip {
+    display: inline-block;
+    margin: 0 4px 4px 0;
     font-weight: 400;
 }
 

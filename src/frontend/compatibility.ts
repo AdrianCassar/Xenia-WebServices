@@ -41,6 +41,24 @@ function escapeHtml(value: unknown): string {
     .replace(/'/g, '&#39;');
 }
 
+function titleSerial(titleId?: string): string | null {
+  if (!titleId || !/^[0-9a-f]{8}$/i.test(titleId)) {
+    return null;
+  }
+
+  const prefix = [titleId.slice(0, 2), titleId.slice(2, 4)].map((byte) =>
+    parseInt(byte, 16),
+  );
+
+  if (!prefix.every((code) => code >= 0x41 && code <= 0x5a)) {
+    return null;
+  }
+
+  const number = parseInt(titleId.slice(4), 16);
+
+  return `${String.fromCharCode(...prefix)}-${String(number).padStart(3, '0')}`;
+}
+
 function setText(id: string, text: string | number): void {
   const element = document.getElementById(id);
 
@@ -77,8 +95,12 @@ function renderGame(game: CompatGame): string {
     .map((text) => `<div class="note">${renderMarkdown(text!)}</div>`)
     .join('');
 
+  const serial = titleSerial(game.titleId);
   const title_id = game.titleId
     ? `<span class="chip">Title ID <b>${escapeHtml(game.titleId)}</b></span>`
+    : '';
+  const serial_chip = serial
+    ? `<span class="chip">Serial <b>${escapeHtml(serial)}</b></span>`
     : '';
 
   const icon = game.artwork
@@ -89,7 +111,7 @@ function renderGame(game: CompatGame): string {
     <th scope="row" class="game-cell">
       <div class="game-cell-inner">
         ${icon}
-        <div><span class="game-name">${escapeHtml(game.name)}</span>${title_id}</div>
+        <div><span class="game-name">${escapeHtml(game.name)}</span>${title_id}${serial_chip}</div>
       </div>
     </th>
     ${COLUMNS.map((column) => renderStatus(game[column])).join('')}
@@ -108,7 +130,19 @@ function matches(game: CompatGame): boolean {
 
   return (
     game.name.toLowerCase().includes(query) ||
-    (game.titleId ?? '').toLowerCase().includes(query)
+    (game.titleId ?? '').toLowerCase().includes(query) ||
+    matchesSerial(game.titleId)
+  );
+}
+
+// Serials match with or without the dash, e.g. "XA-2284" or "xa2284".
+function matchesSerial(titleId?: string): boolean {
+  const serial = titleSerial(titleId)?.toLowerCase();
+
+  return (
+    !!serial &&
+    (serial.includes(query) ||
+      serial.replace('-', '').includes(query.replace('-', '')))
   );
 }
 

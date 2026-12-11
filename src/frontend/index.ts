@@ -19,6 +19,24 @@ function escapeHtml(value: unknown): string {
     .replace(/'/g, '&#39;');
 }
 
+function titleSerial(titleId?: string): string | null {
+  if (!titleId || !/^[0-9a-f]{8}$/i.test(titleId)) {
+    return null;
+  }
+
+  const prefix = [titleId.slice(0, 2), titleId.slice(2, 4)].map((byte) =>
+    parseInt(byte, 16),
+  );
+
+  if (!prefix.every((code) => code >= 0x41 && code <= 0x5a)) {
+    return null;
+  }
+
+  const number = parseInt(titleId.slice(4), 16);
+
+  return `${String.fromCharCode(...prefix)}-${String(number).padStart(3, '0')}`;
+}
+
 function setText(id: string, text: string | number): void {
   const element = document.getElementById(id);
 
@@ -87,6 +105,7 @@ function renderSession(titleInfo: TitleSessions, session: SessionInfo): string {
       ? session.mediaId
       : 'N/A';
 
+  const serial = titleSerial(titleInfo.titleId);
   const icon_asset = `${ARTWORK_URL}/${titleInfo.titleId}/artwork/icon.png`;
   const compatibility_url = `https://github.com/xenia-canary/game-compatibility/issues?q=${encodeURIComponent(`is:issue is:open ${titleInfo.titleId}`)}`;
 
@@ -131,6 +150,7 @@ function renderSession(titleInfo: TitleSessions, session: SessionInfo): string {
           <span class="chip">Title ID <b>${escapeHtml(titleInfo.titleId)}</b></span>
           <span class="chip">Media ID <b>${escapeHtml(MediaID_Text)}</b></span>
           <span class="chip">Version <b>${escapeHtml(Version_Text)}</b></span>
+          ${serial ? `<span class="chip">Serial <b>${escapeHtml(serial)}</b></span>` : ''}
         </div>
         ${
           HOST_XUID
