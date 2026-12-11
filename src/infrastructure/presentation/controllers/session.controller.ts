@@ -222,6 +222,10 @@ export class SessionController {
       ),
     );
 
+    if (!newSession) {
+      throw new NotFoundException(`Session ${sessionId} was not found.`);
+    }
+
     if (request.xuid) {
       const player: Player = await this.queryBus.execute(
         new GetPlayerQuery(new Xuid(request.xuid)),

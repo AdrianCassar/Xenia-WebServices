@@ -24,6 +24,10 @@ export class MigrateSessionCommandHandler implements ICommandHandler<MigrateSess
       command.sessionId,
     );
 
+    if (!session) {
+      return undefined;
+    }
+
     if (session.migration) {
       return await this.repository.findSession(
         command.titleId,
