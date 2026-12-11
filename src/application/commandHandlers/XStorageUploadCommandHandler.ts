@@ -30,31 +30,23 @@ export class XStorageUploadCommandHandler implements ICommandHandler<XStorageUpl
       return UploadState.Error;
     }
 
-    let result = UploadState.Uploaded;
-
-    if (!existsSync(dir_path.dir)) {
-      try {
-        await mkdir(dir_path.dir, { recursive: true });
-      } catch {
-        result = UploadState.Error;
-      }
-    }
-
     try {
-      if (existsSync(command.path)) {
-        const file_buffer = await readFile(command.path);
-
-        if (file_buffer.compare(command.buffer) == 0) {
-          result = UploadState.Not_Modified;
-        }
-      } else {
-        await writeFile(command.path, command.buffer);
-        result = UploadState.Uploaded;
+      if (!existsSync(dir_path.dir)) {
+        await mkdir(dir_path.dir, { recursive: true });
       }
-    } catch {
-      result = UploadState.Error;
-    }
 
-    return result;
+      if (
+        existsSync(command.path) &&
+        (await readFile(command.path)).compare(command.buffer) == 0
+      ) {
+        return UploadState.Not_Modified;
+      }
+
+      await writeFile(command.path, command.buffer);
+
+      return UploadState.Uploaded;
+    } catch {
+      return UploadState.Error;
+    }
   }
 }
