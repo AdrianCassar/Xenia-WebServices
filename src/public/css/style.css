@@ -1,19 +1,7 @@
 :root {
-    --bg: #111315;
-    --surface: #1a1d20;
-    --surface-2: #23272b;
-    --border: #2e3338;
-    --text: #e8e6e3;
-    --muted: #9aa0a6;
-    --accent: #107c10;
-    --accent-bright: #3dbb3d;
-    --link: #7aa7ff;
-    --danger: #f2706b;
     --radius: 12px;
     --font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
     --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
-
-    color-scheme: dark;
 }
 
 *,
@@ -27,7 +15,7 @@ body {
     padding: 32px 16px 48px;
     font-family: var(--font);
     background-color: var(--bg);
-    background-image: radial-gradient(ellipse 80% 300px at 50% -80px, rgba(16, 124, 16, 0.18), transparent);
+    background-image: radial-gradient(ellipse 80% 300px at 50% -80px, var(--glow), transparent);
     background-repeat: no-repeat;
     color: var(--text);
     line-height: 1.45;
@@ -265,7 +253,7 @@ h1 {
 }
 
 .session-card:hover {
-    border-color: #3a4046;
+    border-color: var(--border-strong);
 }
 
 .game {
@@ -502,7 +490,7 @@ h1 {
 }
 
 .sk {
-    background: linear-gradient(90deg, var(--surface-2) 0, #2c3135 80px, var(--surface-2) 160px);
+    background: linear-gradient(90deg, var(--surface-2) 0, var(--shimmer) 80px, var(--surface-2) 160px);
     background-size: 600px 100%;
     animation: shine 1.6s infinite linear;
 }
@@ -701,7 +689,7 @@ h1 {
 }
 
 .compat-table tbody tr:hover {
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--row-hover);
 }
 
 .compat-table .status-col {

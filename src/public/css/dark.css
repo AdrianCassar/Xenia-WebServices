@@ -1,0 +1,21 @@
+/* Theme colours, loaded before style.css. */
+
+:root {
+    --bg: #111315;
+    --surface: #1a1d20;
+    --surface-2: #23272b;
+    --border: #2e3338;
+    --text: #e8e6e3;
+    --muted: #9aa0a6;
+    --accent: #107c10;
+    --accent-bright: #3dbb3d;
+    --link: #7aa7ff;
+    --danger: #f2706b;
+    --warning: #e8b339;
+    --border-strong: #3a4046;
+    --shimmer: #2c3135;
+    --row-hover: rgba(255, 255, 255, 0.02);
+    --glow: rgba(16, 124, 16, 0.18);
+
+    color-scheme: dark;
+}
