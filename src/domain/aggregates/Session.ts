@@ -243,7 +243,11 @@ export default class Session {
 
   public leave(props: LeaveProps) {
     for (const xuid of Array.from(props.xuids)) {
-      const IsPrivate: boolean = this.players[xuid.value];
+      if (!this.players.has(xuid.value)) {
+        continue;
+      }
+
+      const IsPrivate: boolean = this.players.get(xuid.value);
 
       this.players.delete(xuid.value);
 
