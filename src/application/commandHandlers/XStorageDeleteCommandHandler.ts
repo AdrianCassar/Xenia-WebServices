@@ -5,8 +5,6 @@ import { unlink } from 'fs/promises';
 
 @CommandHandler(XStorageDeleteCommand)
 export class XStorageDeleteCommandHandler implements ICommandHandler<XStorageDeleteCommand> {
-  constructor() {}
-
   async execute(command: XStorageDeleteCommand) {
     if (existsSync(command.path)) {
       await unlink(command.path);
