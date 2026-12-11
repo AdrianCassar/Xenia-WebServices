@@ -577,6 +577,18 @@ export class SessionController {
     return sessions.map(this.sessionMapper.mapToPresentationModel);
   }
 
+  private validateQosPath(titleId: string, sessionId: string): SessionId {
+    if (!TitleId.isValidValue(titleId)) {
+      throw new BadRequestException(`Invalid title id ${titleId}.`);
+    }
+
+    try {
+      return new SessionId(sessionId);
+    } catch {
+      throw new BadRequestException(`Invalid session id ${sessionId}.`);
+    }
+  }
+
   @Post('/:sessionId/qos')
   @ApiParam({ name: 'titleId', example: '4D5307E6' })
   @ApiParam({ name: 'sessionId', example: '8000000000000000' })
@@ -586,7 +598,7 @@ export class SessionController {
     @Req() req: RawBodyRequest<Request>,
   ) {
     // Systemlink session documents aren't stored on the backend.
-    const session_id: SessionId = new SessionId(sessionId);
+    const session_id: SessionId = this.validateQosPath(titleId, sessionId);
 
     const qosPath = join(process.cwd(), 'qos', titleId, sessionId);
 
@@ -609,6 +621,8 @@ export class SessionController {
     @Param('sessionId') sessionId: string,
     @Res() res: Response,
   ) {
+    this.validateQosPath(titleId, sessionId);
+
     const path = join(process.cwd(), 'qos', titleId, sessionId);
 
     if (!existsSync(path)) {
@@ -816,7 +830,9 @@ export class SessionController {
               session_property.getID() === <XProperty>XProperty.GAMER_PUID,
           );
 
-          ordered_properties.push(PUID.toString());
+          if (PUID) {
+            ordered_properties.push(PUID.toString());
+          }
         }
 
         if (!host_name_exists) {
@@ -825,7 +841,9 @@ export class SessionController {
               session_property.getID() === <XProperty>XProperty.GAMER_HOSTNAME,
           );
 
-          ordered_properties.push(HostName.toString());
+          if (HostName) {
+            ordered_properties.push(HostName.toString());
+          }
         }
       }
     }
