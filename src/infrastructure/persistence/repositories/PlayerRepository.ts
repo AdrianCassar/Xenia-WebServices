@@ -102,6 +102,10 @@ export default class PlayerRepository implements IPlayerRepository {
       gamertag: gamertag.value,
     });
 
+    if (!player) {
+      return undefined;
+    }
+
     return this.playerDomainMapper.mapToDomainModel(player);
   }
 }
