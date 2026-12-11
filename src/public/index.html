@@ -18,12 +18,23 @@
         <meta property="og:description" content="Server Status" />
         <meta property="og:image" content="https://xenia-netplay-2a0298c0e3f4.herokuapp.com/assets/favicon.png" />
 
+        <script src="js/shared.js"></script>
         <link rel="stylesheet" href="css/dark.css">
         <link rel="stylesheet" href="css/style.css">
 
         <script src="js/index.js" defer></script>
     </head>
     <body>
+      <aside class="banner" data-id="canary-netplay" hidden>
+        <p>
+          <b>New to netplay?</b> Sessions only show up from Xenia Canary netplay builds.
+          <a href="https://github.com/AdrianCassar/xenia-canary/releases" target="_blank" rel="noopener">Get the latest release</a>
+        </p>
+        <button class="banner-close" type="button" aria-label="Dismiss">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </aside>
+
       <header class="site-header">
         <div class="brand">
           <img class="brand-logo" src="assets/xbox.svg" alt="" width="40" height="40" />

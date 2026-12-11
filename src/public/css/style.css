@@ -109,6 +109,63 @@ h1 {
     color: #fff;
 }
 
+/* Announcement banner */
+
+.banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 1080px;
+    margin: -12px auto 24px;
+    padding: 10px 12px 10px 16px;
+    border: 1px solid color-mix(in srgb, var(--accent-bright) 35%, var(--border));
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+    font-size: 14px;
+}
+
+.banner[hidden] {
+    display: none;
+}
+
+.banner p {
+    flex: 1;
+    margin: 0;
+}
+
+.banner a {
+    white-space: nowrap;
+}
+
+.banner a::after {
+    content: ' →';
+}
+
+.banner-close {
+    flex: none;
+    display: inline-flex;
+    padding: 4px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.banner-close:hover {
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+.banner-close svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
 /* Footnotes */
 
 .data-note {
