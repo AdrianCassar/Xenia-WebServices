@@ -56,7 +56,9 @@ export default defineConfig([
       '@typescript-eslint/no-useless-constructor': 'error',
       '@typescript-eslint/explicit-function-return-type': 'off', // warn
       '@typescript-eslint/explicit-module-boundary-types': 'off', // warn
-      '@typescript-eslint/no-explicit-any': 'off',
+      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/no-floating-promises': 'error',
+      '@typescript-eslint/require-await': 'error',
 
       'no-unused-vars': 'off',
       // unused-imports/no-unused-vars below covers this.

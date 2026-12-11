@@ -33,6 +33,36 @@ interface PlayerInfo {
   gamerpic: string;
 }
 
+interface TitleInfo {
+  title?: { full?: string; reduced?: string };
+}
+
+interface SessionSummary {
+  mediaId: string;
+  version: string;
+  players: PlayerInfo[];
+  total: number;
+  host_presence: string;
+  host_gamertag: string;
+  host_xuid?: string;
+  created_at?: string;
+}
+
+interface TitleSessions {
+  titleId: string;
+  name: string;
+  sessions: SessionSummary[];
+}
+
+interface AggregatedSessions {
+  Titles: TitleSessions[];
+  Metadata?: {
+    HEROKU_RELEASE_CREATED_AT: string;
+    HEROKU_BUILD_COMMIT: string;
+    START_TIME: string;
+  };
+}
+
 @CommandHandler(AggregateSessionCommand)
 export class AggregateSessionCommandHandler implements ICommandHandler<AggregateSessionCommand> {
   constructor(
@@ -45,12 +75,12 @@ export class AggregateSessionCommandHandler implements ICommandHandler<Aggregate
     logger.setContext(AggregateSessionCommand.name);
   }
 
-  async downloadContent(
+  async downloadContent<T>(
     url: string,
     type: ResponseType,
     timeout?: number,
-  ): Promise<any> {
-    let axios_response: AxiosResponse<any, any> = undefined;
+  ): Promise<T | undefined> {
+    let axios_response: AxiosResponse<T> = undefined;
 
     const config: AxiosRequestConfig = {
       method: 'GET',
@@ -84,7 +114,7 @@ export class AggregateSessionCommandHandler implements ICommandHandler<Aggregate
       return title_name_cache.get(titleId);
     }
 
-    const info = await this.downloadContent(
+    const info = await this.downloadContent<TitleInfo>(
       `${X360DB_URL}/${titleId}/info.json`,
       'json',
       1000,
@@ -199,12 +229,10 @@ export class AggregateSessionCommandHandler implements ICommandHandler<Aggregate
       START_TIME: config.START_TIME,
     };
 
-    const titles = {};
-
-    titles['Titles'] = [];
+    const titles: AggregatedSessions = { Titles: [] };
 
     if (HasMetaData) {
-      titles['Metadata'] = Metadata;
+      titles.Metadata = Metadata;
     }
 
     // We don't want to display too many sessions on the frontend so just display 1 session from host with the most active player count.
@@ -363,23 +391,21 @@ export class AggregateSessionCommandHandler implements ICommandHandler<Aggregate
         }
       }
 
-      let index = titles['Titles'].findIndex(
-        (title: { titleId: string }) => title.titleId == title_id,
-      );
+      let index = titles.Titles.findIndex((title) => title.titleId == title_id);
 
       if (index == -1) {
-        const data = {
+        const data: TitleSessions = {
           titleId: title_id,
           name: game_title,
           sessions: [],
         };
 
-        titles['Titles'].push(data);
+        titles.Titles.push(data);
 
-        index = titles['Titles'].length - 1;
+        index = titles.Titles.length - 1;
       }
 
-      const data = {
+      const data: SessionSummary = {
         mediaId: session.mediaId,
         version: session.version,
         players: PlayersInfo,
@@ -390,7 +416,7 @@ export class AggregateSessionCommandHandler implements ICommandHandler<Aggregate
         created_at: session.createdAt?.toISOString(),
       };
 
-      titles['Titles'][index]['sessions'].push(data);
+      titles.Titles[index].sessions.push(data);
     }
 
     this.logger.verbose(`Title Name Cache Count: ${title_name_cache.size}`);

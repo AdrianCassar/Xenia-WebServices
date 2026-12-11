@@ -354,7 +354,7 @@ export class SessionController {
       }),
     );
 
-    const machinePlayers = {};
+    const machinePlayers: Record<string, Player[]> = {};
 
     players
       .filter((player) => player != undefined)

@@ -9,13 +9,13 @@ export class ProcessClientAddressCommandHandler implements ICommandHandler<Proce
     logger.setContext(ProcessClientAddressCommand.name);
   }
 
-  async execute(command: ProcessClientAddressCommand) {
+  execute(command: ProcessClientAddressCommand): Promise<string> {
     // Must trim ::ffff: from private IPs because session hostAddress is not in IPv6 format.
     const IP = ipaddr.process(command.ip);
     const IP_address = IP.toString();
 
     this.logger.debug(`Client IP Range: ${IP.range()}`);
 
-    return IP_address;
+    return Promise.resolve(IP_address);
   }
 }

@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export default abstract class AbstractEnvSettings<T> {
-  protected getFullConfig(): any {
+  protected getFullConfig() {
     return {
       presentation: {
         port: parseInt(process.env.API_PORT),

@@ -12,7 +12,7 @@ export interface LocalizedString {
   friendlyName?: string;
   id?: number;
   Translation: Translation[];
-  Presence?: any;
+  Presence?: unknown;
 }
 
 export interface LocalizedStrings {

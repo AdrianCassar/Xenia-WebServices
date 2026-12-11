@@ -12,11 +12,11 @@ export class SetPlayerSessionIdCommandHandler implements ICommandHandler<SetPlay
     private repository: IPlayerRepository,
   ) {}
 
-  async execute(command: SetPlayerSessionIdCommand) {
+  async execute(command: SetPlayerSessionIdCommand): Promise<void> {
     const player = await this.repository.findByXuid(command.xuid);
 
     if (!player) {
-      return undefined;
+      return;
     }
 
     player.setSession(command.sessionId);
