@@ -401,8 +401,15 @@ export default class Session {
 
     // Clients only send the Matchmaking section of the XLast, wrapped in
     // XboxLiveSubmissionProject/GameConfigProject.
-    const decompressed_xlast_src =
-      gunzipSync(compressed_xlast_src).toString('utf16le');
+    let decompressed_xlast_src: string;
+
+    try {
+      decompressed_xlast_src =
+        gunzipSync(compressed_xlast_src).toString('utf16le');
+    } catch {
+      this._logger.error(`Invalid XLast Source!`);
+      return undefined;
+    }
 
     const parser = new XMLParser({
       ignoreAttributes: false,
