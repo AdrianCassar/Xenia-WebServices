@@ -23,10 +23,10 @@
     "lint:fix": "eslint \"src/**/*.ts\" --fix",
     "prettier-check": "prettier \"src/**/*.ts\" --check",
     "prettier-write": "prettier \"src/**/*.ts\" --write",
-    "test": "jest --passWithNoTests",
-    "test:watch": "jest --watch",
-    "test:cov": "jest --coverage",
-    "test:debug": "node --inspect-brk node_modules/jest/bin/jest.js --runInBand",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:cov": "vitest run --coverage",
+    "test:debug": "vitest --inspect-brk --no-file-parallelism",
     "docker:build": "docker build -t xenia-webservices-backend:latest .",
     "docker:compose": "docker compose up"
   },
@@ -65,53 +65,30 @@
     "@nestjs/testing": "^12.6.3",
     "@types/compression": "^1.8.1",
     "@types/express": "^5.0.6",
-    "@types/jest": "30.0.0",
     "@types/multer": "^2.3.0",
     "@types/node": "^26.6.11",
     "@types/supertest": "^7.2.1",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-unused-imports": "^4.4.1",
     "globals": "^17.14.0",
-    "jest": "30.5.2",
     "prettier": "^3.10.1",
     "source-map-support": "^0.5.21",
     "supertest": "^7.3.2",
-    "ts-jest": "29.4.15",
     "ts-loader": "^9.6.2",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "4.2.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "uuid": "$uuid"
-  },
-  "jest": {
-    "moduleFileExtensions": [
-      "js",
-      "json",
-      "ts"
-    ],
-    "rootDir": "./",
-    "roots": [
-      "<rootDir>"
-    ],
-    "modulePaths": [
-      "<rootDir>"
-    ],
-    "testRegex": ".*\\.spec\\.ts$",
-    "transform": {
-      "^.+\\.(t|j)s$": "ts-jest"
-    },
-    "collectCoverageFrom": [
-      "**/*.(t|j)s"
-    ],
-    "coverageDirectory": "./coverage",
-    "testEnvironment": "node"
   },
   "allowScripts": {
     "@scarf/scarf@1.4.0": true,

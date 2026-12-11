@@ -4,7 +4,7 @@
     "moduleResolution": "nodenext",
     "resolvePackageJsonExports": true,
     "esModuleInterop": true,
-    "types": ["node", "jest"],
+    "types": ["node", "vitest/globals"],
     "declaration": true,
     "removeComments": true,
     "emitDecoratorMetadata": true,
