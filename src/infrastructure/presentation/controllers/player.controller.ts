@@ -275,7 +275,7 @@ export class PlayerController {
 
       player.updateSettings(user_settings);
 
-      const updated_player: Player = await this.commandBus.execute(
+      await this.commandBus.execute(
         new UpdatePlayerCommand(player.xuid, player),
       );
     }

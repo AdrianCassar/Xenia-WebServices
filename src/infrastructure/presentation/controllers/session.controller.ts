@@ -113,7 +113,7 @@ export class SessionController {
         throw new ForbiddenException(error_msg);
       }
 
-      const session: Session = await this.commandBus.execute(
+      await this.commandBus.execute(
         new CreateSessionCommand(
           new TitleId(titleId),
           request.xuid ? new Xuid(request.xuid) : undefined,
@@ -716,7 +716,7 @@ export class SessionController {
       session.PrettyPrintPropertiesAndContextsUpdateTable(properties, contexts);
     }
 
-    const context_session: Session = await this.commandBus.execute(
+    await this.commandBus.execute(
       new AddSessionContextCommand(
         new TitleId(titleId),
         new SessionId(sessionId),
