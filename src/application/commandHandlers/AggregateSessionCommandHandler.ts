@@ -163,7 +163,7 @@ export class AggregateSessionCommandHandler implements ICommandHandler<Aggregate
       );
 
       if (!peer) {
-        return 'Player 1';
+        continue;
       }
 
       const peer_gamertag = peer.gamertag.value;
