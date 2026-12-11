@@ -205,11 +205,11 @@ export default class Player {
         const new_setting = new UserSetting(base64);
         const old_setting = this.getSetting(title_id, new_setting.getID());
 
-        if (new_setting.getData().equals(old_setting.getData())) {
-          continue;
-        }
+        if (old_setting) {
+          if (new_setting.getData().equals(old_setting.getData())) {
+            continue;
+          }
 
-        if (this.props.settings.has(title_id)) {
           // Update Setting
           const setting_index = this.props.settings
             .get(title_id)
@@ -238,7 +238,11 @@ export default class Player {
           }
         } else {
           // New Setting
-          this.props.settings.set(title_id, [new_setting]);
+          if (this.props.settings.has(title_id)) {
+            this.props.settings.get(title_id).push(new_setting);
+          } else {
+            this.props.settings.set(title_id, [new_setting]);
+          }
 
           table.addRow(
             {
