@@ -26,7 +26,6 @@ import { PresenceRequest } from '../requests/PresenceRequest';
 import { PresencesUpdateRequest } from '../requests/PresenceUpdateRequest';
 import Player, { getUserSettingsTable } from 'src/domain/aggregates/Player';
 import { GetPlayersQuery } from 'src/application/queries/GetPlayersQuery';
-import _ from 'lodash';
 import { FindUserInfo, FindUsersInfo } from '../responses/FindUserInfo';
 import { FindUsersInfoRequest } from '../requests/FindUsersInfoRequest';
 import { GetPlayerQuery } from 'src/application/queries/GetPlayerQuery';
@@ -159,7 +158,7 @@ export class PlayerController {
     });
 
     // Remove undefined xuids from array
-    xuids = _.compact(xuids);
+    xuids = xuids.filter(Boolean);
 
     const players: Array<Player> = await this.queryBus.execute(
       new GetPlayersQuery(xuids),
