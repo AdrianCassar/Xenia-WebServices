@@ -69,6 +69,7 @@
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-unused-imports": "^4.4.1",
     "globals": "^17.15.0",
+    "mongodb-memory-server": "^12.0.0",
     "prettier": "^3.10.2",
     "source-map-support": "^0.5.21",
     "supertest": "^7.3.2",
