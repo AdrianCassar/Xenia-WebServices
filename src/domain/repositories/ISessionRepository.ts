@@ -8,7 +8,7 @@ import Xuid from '../value-objects/Xuid';
 export default interface ISessionRepository {
   findAdvertisedSessions: (
     titleId: TitleId,
-    searcher_xuid: Xuid,
+    searcher_xuid: Xuid | undefined,
     resultsCount: number,
     numUsers: number,
     query_id: number,

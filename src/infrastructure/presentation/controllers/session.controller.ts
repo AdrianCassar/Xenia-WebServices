@@ -566,7 +566,7 @@ export class SessionController {
     const sessions: Array<Session> = await this.queryBus.execute(
       new SessionSearchQuery(
         new TitleId(titleId),
-        new Xuid(request.searcher_xuid),
+        request.searcher_xuid ? new Xuid(request.searcher_xuid) : undefined,
         request.searchIndex,
         request.resultsCount,
         request.numUsers,

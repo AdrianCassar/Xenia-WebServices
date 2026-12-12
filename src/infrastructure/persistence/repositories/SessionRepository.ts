@@ -119,7 +119,7 @@ export default class SessionRepository implements ISessionRepository {
 
   public async findAdvertisedSessions(
     titleId: TitleId,
-    searcher_xuid: Xuid,
+    searcher_xuid: Xuid | undefined,
     resultsCount: number,
     numUsers: number,
     query_id: number,
@@ -127,7 +127,7 @@ export default class SessionRepository implements ISessionRepository {
   ) {
     const sessionsDocs = await this.SessionModel.find({
       titleId: titleId.toString(),
-      xuid: { $ne: searcher_xuid.value },
+      ...(searcher_xuid ? { xuid: { $ne: searcher_xuid.value } } : {}),
       context: { $exists: true },
       $expr: { $gt: [{ $size: { $objectToArray: '$context' } }, 0] },
       'properties.0': { $exists: true },
