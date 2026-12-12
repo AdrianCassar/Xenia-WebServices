@@ -623,17 +623,14 @@ export class XStorageController {
       return empty_response;
     }
 
-    let items = await fg(`${posix_absolute_path}`, {
+    const items = await fg(`${posix_absolute_path}`, {
       onlyFiles: true,
       stats: true,
     });
 
-    // Limit returned items
-    items = items.slice(0, request.MaxItems);
-
-    const sort_last_modified = items.sort(
-      (a, b) => a.stats.mtimeMs - b.stats.mtimeMs,
-    );
+    const sort_last_modified = items
+      .sort((a, b) => b.stats.mtimeMs - a.stats.mtimeMs)
+      .slice(0, request.MaxItems);
 
     const enumerated_files: Array<X_STORAGE_FILE_INFO> = [];
 
