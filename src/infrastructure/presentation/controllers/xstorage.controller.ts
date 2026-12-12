@@ -5,6 +5,8 @@ import {
   Delete,
   ForbiddenException,
   Get,
+  HttpException,
+  HttpStatus,
   Param,
   Post,
   RawBodyRequest,
@@ -246,6 +248,10 @@ export class XStorageController {
     @Param('leaderboardId') leaderboardId: string,
     @Res() res: Response,
   ) {
+    if (this.envs.xstorage == 'false') {
+      throw new HttpException('No Content', HttpStatus.NO_CONTENT);
+    }
+
     const location = `/clips/title/${titleId}/${xuid}/${leaderboardId}`;
     const absolute_path = this.SanitizePath(location);
 
@@ -403,6 +409,10 @@ export class XStorageController {
     @Param('file') file: string,
     @Res() res: Response,
   ) {
+    if (this.envs.xstorage == 'false') {
+      throw new HttpException('No Content', HttpStatus.NO_CONTENT);
+    }
+
     const location = `/user/${xuid}/title/${titleId}/${file}`;
     const absolute_path = this.SanitizePath(location);
 
@@ -547,6 +557,10 @@ export class XStorageController {
     @Param('file') file: string,
     @Res() res: Response,
   ) {
+    if (this.envs.xstorage == 'false') {
+      throw new HttpException('No Content', HttpStatus.NO_CONTENT);
+    }
+
     const location = `/title/${titleId}/${file}`;
     const absolute_path = this.SanitizePath(location);
 
@@ -593,7 +607,7 @@ export class XStorageController {
     @Param('directory') directory: string,
     @Body() request: XStorageEnumerateRequest,
   ): Promise<XStorageEnumerateResponse> {
-    if (/[{}[\]()!]/.test(directory)) {
+    if (this.envs.xstorage == 'false' || /[{}[\]()!]/.test(directory)) {
       const empty_response: XStorageEnumerateResponse = {
         items: [],
         total_num_items: 0,
