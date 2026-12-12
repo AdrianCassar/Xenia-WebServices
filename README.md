@@ -65,9 +65,9 @@ Settings are read from environment variables or the `.env` file:
 | `MONGO_URI`    | `mongodb://127.0.0.1:27017/`   | MongoDB connection string.                                          |
 | `SWAGGER_API`  | `true`                         | Serve Swagger API docs at `/api`.                                   |
 | `SSL`          | `false`                        | Upgrade insecure requests on the frontend when served over HTTPS.  |
-| `nginx`        | `false`                        | Trust proxy headers when running behind Nginx.                      |
-| `heroku_nginx` | `false`                        | Listen on the Heroku Nginx buildpack socket instead of a port.      |
-| `xstorage`     | `false`                        | Enable the `/v1/xstorage` title and user storage endpoints.         |
+| `NGINX`        | `false`                        | Trust proxy headers when running behind Nginx.                      |
+| `HEROKU_NGINX` | `false`                        | Listen on the Heroku Nginx buildpack socket instead of a port.      |
+| `XSTORAGE`     | `false`                        | Enable the `/v1/xstorage` title and user storage endpoints.         |
 
 ## License
 

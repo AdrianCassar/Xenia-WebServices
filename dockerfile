@@ -16,8 +16,8 @@ ENV API_PORT=36000
 # MongoDB on host system or container (27018)
 ENV MONGO_URI=mongodb://host.docker.internal:27017/
 ENV SWAGGER_API=true
-ENV nginx=true
-ENV xstorage=true
+ENV NGINX=true
+ENV XSTORAGE=true
 
 EXPOSE 36000
 
