@@ -1,3 +1,4 @@
+import InvalidValueError from '../InvalidValueError';
 import { TinyTypeOf } from 'tiny-types';
 
 export const kPropertyScopeMask = 0x00008000;
@@ -117,7 +118,11 @@ export default class Property extends TinyTypeOf<string>() {
 
     // Check if base64 is valid
     if (this.buffer.toString('base64') !== base64) {
-      throw new Error('Invalid base64');
+      throw new InvalidValueError('Invalid base64');
+    }
+
+    if (this.buffer.length < XPropertySize) {
+      throw new InvalidValueError('Invalid property size');
     }
 
     this.id = this.buffer.readInt32LE(0);

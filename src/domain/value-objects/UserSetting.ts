@@ -1,3 +1,4 @@
+import InvalidValueError from '../InvalidValueError';
 import { TinyTypeOf } from 'tiny-types';
 import { X_USER_DATA_TYPE, kPropertyScopeMask } from './Property';
 
@@ -287,7 +288,7 @@ export default class UserSetting extends TinyTypeOf<string>() {
 
     // Check if base64 is valid
     if (this.buffer.toString('base64') !== base64) {
-      throw new Error('Invalid base64');
+      throw new InvalidValueError('Invalid base64');
     }
 
     this.id = this.buffer.readInt32BE(0);

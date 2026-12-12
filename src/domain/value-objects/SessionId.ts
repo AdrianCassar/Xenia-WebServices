@@ -1,3 +1,4 @@
+import InvalidValueError from '../InvalidValueError';
 import { TinyTypeOf } from 'tiny-types';
 
 export const XNKID_ONLINE: bigint = 0xaen;
@@ -9,7 +10,7 @@ export const XNKID_SERVER: bigint = 0xc0n;
 export default class SessionId extends TinyTypeOf<string>() {
   public constructor(value: string) {
     if (!/^[0-9A-Fa-f]+$/.test(value) || value.length != 16) {
-      throw new Error('Invalid SessionId ' + value);
+      throw new InvalidValueError('Invalid SessionId ' + value);
     }
 
     super(value.toLowerCase());

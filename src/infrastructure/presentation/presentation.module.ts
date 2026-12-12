@@ -2,6 +2,8 @@ import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { AppLoggerMiddleware } from './AppLoggerMiddleware';
 import { TitleController } from './controllers/title.controller';
 import { CqrsModule } from '@nestjs/cqrs';
+import { APP_FILTER } from '@nestjs/core';
+import { InvalidValueExceptionFilter } from './InvalidValueExceptionFilter';
 import { XNetController } from './controllers/xnet.controller';
 import { SessionController } from './controllers/session.controller';
 import { PlayerController } from './controllers/player.controller';
@@ -22,7 +24,11 @@ import SessionDetailsPresentationMapper from './mappers/SessionDetailsPresentati
     IndexController,
     XStorageController,
   ],
-  providers: [SessionPresentationMapper, SessionDetailsPresentationMapper],
+  providers: [
+    SessionPresentationMapper,
+    SessionDetailsPresentationMapper,
+    { provide: APP_FILTER, useClass: InvalidValueExceptionFilter },
+  ],
 })
 export class PresentationModule implements NestModule {
   configure(consumer: MiddlewareConsumer): void {

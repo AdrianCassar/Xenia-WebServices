@@ -1,3 +1,4 @@
+import InvalidValueError from '../InvalidValueError';
 import { TinyTypeOf } from 'tiny-types';
 import { v4, validate } from 'uuid';
 
@@ -12,7 +13,7 @@ export default class Uuid extends TinyTypeOf<string>() {
     const isValidValue = Uuid.isValidValue(value);
 
     if (!isValidValue) {
-      throw new Error(`Invalid uuid ${value}.`);
+      throw new InvalidValueError(`Invalid uuid ${value}.`);
     }
 
     return new Uuid(value);
