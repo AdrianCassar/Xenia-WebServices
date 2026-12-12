@@ -11,6 +11,7 @@ import { Request, Response, NextFunction } from 'express';
 import { ConsoleLogger, VersioningType } from '@nestjs/common';
 import fs from 'fs';
 import { join } from 'path';
+import { rewriteLegacyApiPaths } from 'src/infrastructure/presentation/rewriteLegacyApiPaths';
 
 async function bootstrap() {
   const logger = new ConsoleLogger('Main');
@@ -33,16 +34,7 @@ async function bootstrap() {
 
   app.enableVersioning({ type: VersioningType.URI, defaultVersion: '1' });
 
-  const legacyApiPaths =
-    /^\/(players|title|leaderboards|xstorage|sessions|whoami|DeleteSessions)(\/|\?|$)/i;
-
-  app.use((req: Request, _res: Response, next: NextFunction) => {
-    if (legacyApiPaths.test(req.url)) {
-      req.url = '/v1' + req.url;
-    }
-
-    next();
-  });
+  app.use(rewriteLegacyApiPaths);
 
   if (Swagger_enabled) {
     const config = new DocumentBuilder()

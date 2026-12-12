@@ -16,6 +16,7 @@ import { join } from 'path';
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'src/public'),
       serveRoot: '/',
+      // Matched before legacy paths are rewritten to /v1.
       exclude: ['/v1/{*splat}', '/title/{*splat}', '/xstorage/{*splat}'],
       serveStaticOptions: { extensions: ['html'] },
       // exclude:, ['/api/{*splat}'],
