@@ -4,6 +4,8 @@ import { X_USER_DATA_TYPE, kPropertyScopeMask } from './Property';
 
 export const kTitleSpecificMask = 0x3f00;
 
+const XSettingHeaderSize: number = 24;
+
 export const DashboardID = 'FFFE07D1';
 
 export const DefaultGamerpicKey = 'FFFE07D10002000200010002';
@@ -289,6 +291,10 @@ export default class UserSetting extends TinyTypeOf<string>() {
     // Check if base64 is valid
     if (this.buffer.toString('base64') !== base64) {
       throw new InvalidValueError('Invalid base64');
+    }
+
+    if (this.buffer.length < XSettingHeaderSize) {
+      throw new InvalidValueError('Invalid setting size');
     }
 
     this.id = this.buffer.readInt32BE(0);
