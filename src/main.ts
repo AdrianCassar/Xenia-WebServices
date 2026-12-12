@@ -51,7 +51,12 @@ async function bootstrap() {
   const frontendHelmet = helmet({
     contentSecurityPolicy: {
       directives: {
-        'img-src': ["'self'", 'data:', 'https://xenia-manager.github.io'],
+        'img-src': [
+          "'self'",
+          'data:',
+          'https://xenia-manager.github.io',
+          'https://assets.xboxgamer.pics',
+        ],
         upgradeInsecureRequests: SSL_enabled ? [] : null,
       },
     },
