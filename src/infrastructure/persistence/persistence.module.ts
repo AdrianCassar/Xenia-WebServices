@@ -24,7 +24,7 @@ const persistenceSettings = new PersistenceSettings().get();
 
 @Module({
   imports: [
-    MongooseModule.forRoot(persistenceSettings.mongoURI),
+    MongooseModule.forRoot(persistenceSettings.mongoURI, { dbName: 'xenia' }),
     MongooseModule.forFeature([
       { name: Session.name, schema: SessionSchema },
       { name: Leaderboard.name, schema: LeaderboardSchema },
