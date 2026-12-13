@@ -9,6 +9,7 @@ import { PersistenceModule } from 'src/infrastructure/persistence/persistence.mo
 import { CreatePlayerCommandHandler } from './commandHandlers/CreatePlayerCommandHandler';
 import { CreateSessionCommandHandler } from './commandHandlers/CreateSessionCommandHandler';
 import { AddSessionContextCommandHandler } from './commandHandlers/AddSessionContextCommandHandler';
+import { HeartbeatSessionCommandHandler } from './commandHandlers/HeartbeatSessionCommandHandler';
 import { AddSessionPropertyCommandHandler } from './commandHandlers/AddSessionPropertyCommandHandler';
 import {
   DeleteSessionCommandHandler,
@@ -71,6 +72,7 @@ export const commandHandlers = [
   UpdateLeaderboardCommandHandler,
   MigrateSessionCommandHandler,
   AddSessionContextCommandHandler,
+  HeartbeatSessionCommandHandler,
   AddSessionPropertyCommandHandler,
   AggregateSessionCommandHandler,
   ProcessClientAddressCommandHandler,

@@ -36,6 +36,8 @@ import { LeaveSessionRequest } from '../requests/LeaveSessionRequest';
 import { LeaveSessionCommand } from 'src/application/commands/LeaveSessionCommand';
 import { DeleteSessionCommand } from 'src/application/commands/DeleteSessionCommand';
 import { AddSessionContextCommand } from 'src/application/commands/AddSessionContextCommand';
+import { HeartbeatSessionCommand } from 'src/application/commands/HeartbeatSessionCommand';
+import { HeartbeatSessionRequest } from '../requests/HeartbeatSessionRequest';
 import { AddSessionPropertyCommand } from 'src/application/commands/AddSessionPropertyCommand';
 import { SessionArbitrationResponse } from '../responses/SessionArbitrationResponse';
 import { SessionContextResponse } from '../responses/SessionContextResponse';
@@ -644,6 +646,45 @@ export class SessionController {
     res.set('Content-Length', stats.size.toString());
     const stream = createReadStream(path);
     stream.pipe(res);
+  }
+
+  // TODO(Adrian): Deprecate once we can detect user logoff better.
+  @Post('/:sessionId/heartbeat')
+  @ApiParam({ name: 'titleId', example: '4D5307E6' })
+  @ApiParam({ name: 'sessionId', example: '8000000000000000' })
+  async sessionHeartbeat(
+    @Param('titleId') titleId: string,
+    @Param('sessionId') sessionId: string,
+    @Body() request: HeartbeatSessionRequest,
+  ) {
+    let xuid: Xuid;
+
+    try {
+      xuid = new Xuid(request.xuid);
+    } catch {
+      throw new BadRequestException(`Invalid XUID ${request.xuid}.`);
+    }
+
+    const session: Session = await this.queryBus.execute(
+      new GetSessionQuery(new TitleId(titleId), new SessionId(sessionId)),
+    );
+
+    if (!session || session.deleted) {
+      throw new NotFoundException(`Session ${sessionId} was not found.`);
+    }
+
+    if (!session.getHostXUID?.equals(xuid)) {
+      throw new ForbiddenException(
+        `Only the host can send heartbeats for session ${sessionId}.`,
+      );
+    }
+
+    await this.commandBus.execute(
+      new HeartbeatSessionCommand(
+        new TitleId(titleId),
+        new SessionId(sessionId),
+      ),
+    );
   }
 
   @Post('/:sessionId/context')
