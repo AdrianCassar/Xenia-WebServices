@@ -50,7 +50,7 @@ export class Session {
   // Mongodb will check every minute.
   @Prop({
     type: Date,
-    expires: '1h',
+    expires: '30m',
     required: true,
   })
   updatedAt: Date;
