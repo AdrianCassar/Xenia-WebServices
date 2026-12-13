@@ -66,7 +66,7 @@ Settings are read from environment variables or the `.env` file:
 | `SWAGGER_API`  | `true`                         | Serve Swagger API docs at `/api`.                                   |
 | `SSL`          | `false`                        | Upgrade insecure requests on the frontend when served over HTTPS.  |
 | `NGINX`        | `false`                        | Trust proxy headers when running behind Nginx.                      |
-| `HEROKU_NGINX` | `false`                        | Listen on the Heroku Nginx buildpack socket instead of a port.      |
+| `NGINX_SOCKET` | `false`                        | Listen on the Heroku Nginx buildpack socket instead of a port.      |
 | `XSTORAGE`     | `false`                        | Enable the `/v1/xstorage` title and user storage endpoints.         |
 
 ## License

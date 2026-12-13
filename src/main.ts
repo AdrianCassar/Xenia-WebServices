@@ -28,7 +28,7 @@ async function bootstrap() {
 
   const SSL_enabled = envs.SSL == 'true';
   const Swagger_enabled = envs.swagger_API == 'true';
-  const Heroku_Nginx_enabled = envs.HEROKU_NGINX == 'true';
+  const NginxSocket_enabled = envs.NGINX_SOCKET == 'true';
   const Nginx_enabled = envs.NGINX == 'true';
   const XStorage_enabled = envs.XSTORAGE == 'true';
 
@@ -92,13 +92,13 @@ async function bootstrap() {
   // Support Heroku
   const PORT = process.env.PORT || new PresentationSettings().get().port;
 
-  if (Heroku_Nginx_enabled || Nginx_enabled) {
+  if (NginxSocket_enabled || Nginx_enabled) {
     // Trust the first proxy (express)
     app.set('trust proxy', true);
   }
 
   // Heroku + Nginx
-  if (Heroku_Nginx_enabled) {
+  if (NginxSocket_enabled) {
     // Listen to ngnix socket
     await app.listen('/tmp/nginx.socket');
 
@@ -114,7 +114,7 @@ async function bootstrap() {
     ['Swagger API', Swagger_enabled],
     ['SSL', SSL_enabled],
     ['Nginx', Nginx_enabled],
-    ['Heroku & Nginx', Heroku_Nginx_enabled],
+    ['Heroku & Nginx', NginxSocket_enabled],
     ['XStorage', XStorage_enabled],
   ];
   for (const [name, enabled] of features) {

@@ -14,7 +14,7 @@ export default abstract class AbstractEnvSettings<T> {
           : 'false',
         SSL: process.env.SSL ? process.env.SSL : 'false',
         NGINX: process.env.NGINX || 'false',
-        HEROKU_NGINX: process.env.HEROKU_NGINX || 'false',
+        NGINX_SOCKET: process.env.NGINX_SOCKET || 'false',
         XSTORAGE: process.env.XSTORAGE || 'false',
         HEROKU_RELEASE_CREATED_AT: process.env.HEROKU_RELEASE_CREATED_AT,
         HEROKU_BUILD_COMMIT: process.env.HEROKU_BUILD_COMMIT,

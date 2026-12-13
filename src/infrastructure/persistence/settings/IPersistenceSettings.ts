@@ -3,7 +3,7 @@ export interface PersistenceSettingsProps {
   swagger_API: string;
   SSL: string;
   NGINX: string;
-  HEROKU_NGINX: string;
+  NGINX_SOCKET: string;
   XSTORAGE: string;
   HEROKU_RELEASE_CREATED_AT: string;
   HEROKU_BUILD_COMMIT: string;
