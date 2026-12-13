@@ -28,9 +28,9 @@ async function bootstrap() {
 
   const SSL_enabled = envs.SSL == 'true';
   const Swagger_enabled = envs.swagger_API == 'true';
-  const Heroku_Nginx_enabled = envs.heroku_nginx == 'true';
-  const Nginx_enabled = envs.nginx == 'true';
-  const XStorage_enabled = envs.xstorage == 'true';
+  const Heroku_Nginx_enabled = envs.HEROKU_NGINX == 'true';
+  const Nginx_enabled = envs.NGINX == 'true';
+  const XStorage_enabled = envs.XSTORAGE == 'true';
 
   app.enableVersioning({ type: VersioningType.URI, defaultVersion: '1' });
 

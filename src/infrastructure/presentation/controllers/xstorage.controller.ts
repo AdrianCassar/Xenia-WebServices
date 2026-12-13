@@ -148,7 +148,7 @@ export class XStorageController {
     @Param('xuid') xuid: string,
     @Param('titleId') titleId: string,
   ): Promise<number> {
-    if (this.envs.xstorage == 'false') {
+    if (this.envs.XSTORAGE == 'false') {
       throw new ForbiddenException('XStorage support is disabled on backend!');
     }
 
@@ -193,7 +193,7 @@ export class XStorageController {
     @Param('leaderboardId') leaderboardId: string,
     @Req() req: RawBodyRequest<Request>,
   ): Promise<number> {
-    if (this.envs.xstorage == 'false') {
+    if (this.envs.XSTORAGE == 'false') {
       throw new ForbiddenException('XStorage support is disabled on backend!');
     }
 
@@ -248,7 +248,7 @@ export class XStorageController {
     @Param('leaderboardId') leaderboardId: string,
     @Res() res: Response,
   ) {
-    if (this.envs.xstorage == 'false') {
+    if (this.envs.XSTORAGE == 'false') {
       throw new HttpException('No Content', HttpStatus.NO_CONTENT);
     }
 
@@ -309,7 +309,7 @@ export class XStorageController {
     @Param('xuid') xuid: string,
     @Param('titleId') titleId: string,
   ): Promise<number> {
-    if (this.envs.xstorage == 'false') {
+    if (this.envs.XSTORAGE == 'false') {
       throw new ForbiddenException('XStorage support is disabled on backend!');
     }
 
@@ -354,7 +354,7 @@ export class XStorageController {
     @Param('file') file: string,
     @Req() req: RawBodyRequest<Request>,
   ): Promise<number> {
-    if (this.envs.xstorage == 'false') {
+    if (this.envs.XSTORAGE == 'false') {
       throw new ForbiddenException('XStorage support is disabled on backend!');
     }
 
@@ -409,7 +409,7 @@ export class XStorageController {
     @Param('file') file: string,
     @Res() res: Response,
   ) {
-    if (this.envs.xstorage == 'false') {
+    if (this.envs.XSTORAGE == 'false') {
       throw new HttpException('No Content', HttpStatus.NO_CONTENT);
     }
 
@@ -449,7 +449,7 @@ export class XStorageController {
     @Param('titleId') titleId: string,
     @Param('file') file: string,
   ) {
-    if (this.envs.xstorage == 'false') {
+    if (this.envs.XSTORAGE == 'false') {
       throw new ForbiddenException('XStorage support is disabled on backend!');
     }
 
@@ -467,7 +467,7 @@ export class XStorageController {
   async XStorageBuildServerPathTitle(
     @Param('titleId') titleId: string,
   ): Promise<number> {
-    if (this.envs.xstorage == 'false') {
+    if (this.envs.XSTORAGE == 'false') {
       throw new ForbiddenException('XStorage support is disabled on backend!');
     }
 
@@ -507,7 +507,7 @@ export class XStorageController {
     @Param('file') file: string,
     @Req() req: RawBodyRequest<Request>,
   ): Promise<number> {
-    if (this.envs.xstorage == 'false') {
+    if (this.envs.XSTORAGE == 'false') {
       throw new ForbiddenException('XStorage support is disabled on backend!');
     }
 
@@ -557,7 +557,7 @@ export class XStorageController {
     @Param('file') file: string,
     @Res() res: Response,
   ) {
-    if (this.envs.xstorage == 'false') {
+    if (this.envs.XSTORAGE == 'false') {
       throw new HttpException('No Content', HttpStatus.NO_CONTENT);
     }
 
@@ -588,7 +588,7 @@ export class XStorageController {
   ) {
     throw new ForbiddenException('Deleting title content is not allowed!');
 
-    if (this.envs.xstorage == 'false') {
+    if (this.envs.XSTORAGE == 'false') {
       throw new ForbiddenException('XStorage support is disabled on backend!');
     }
 
@@ -607,7 +607,7 @@ export class XStorageController {
     @Param('directory') directory: string,
     @Body() request: XStorageEnumerateRequest,
   ): Promise<XStorageEnumerateResponse> {
-    if (this.envs.xstorage == 'false' || /[{}[\]()!]/.test(directory)) {
+    if (this.envs.XSTORAGE == 'false' || /[{}[\]()!]/.test(directory)) {
       const empty_response: XStorageEnumerateResponse = {
         items: [],
         total_num_items: 0,
