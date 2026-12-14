@@ -607,7 +607,7 @@ export class XStorageController {
     @Param('directory') directory: string,
     @Body() request: XStorageEnumerateRequest,
   ): Promise<XStorageEnumerateResponse> {
-    if (this.envs.XSTORAGE == 'false' || /[{}[\]()!]/.test(directory)) {
+    if (this.envs.XSTORAGE == 'false' || /[{}[\]()!?]/.test(directory)) {
       const empty_response: XStorageEnumerateResponse = {
         items: [],
         total_num_items: 0,
@@ -639,6 +639,8 @@ export class XStorageController {
     const items = await fg(`${posix_absolute_path}`, {
       onlyFiles: true,
       stats: true,
+      caseSensitiveMatch: false,
+      dot: true,
     });
 
     // Total counts files matching the pattern, not the whole folder.
