@@ -625,7 +625,6 @@ export class XStorageController {
 
     let title_id = this.GetTitleIDFromPath(posix_absolute_path);
     const xuid = this.GetXUIDFromPath(posix_absolute_path);
-    const total_num_items = await this.GetTotalFilesCount(posix_absolute_path);
 
     // Do not allow user/* enumeration
     if (isNaN(xuid)) {
@@ -641,6 +640,10 @@ export class XStorageController {
       onlyFiles: true,
       stats: true,
     });
+
+    // Total counts files matching the pattern, not the whole folder.
+    // Dead or Alive 4 reads items[0] whenever the total is non-zero.
+    const total_num_items = items.length;
 
     const sort_last_modified = items
       .sort((a, b) => b.stats.mtimeMs - a.stats.mtimeMs)
@@ -713,30 +716,6 @@ export class XStorageController {
     }
 
     return xuid;
-  }
-
-  async GetTotalFilesCount(file_path: string): Promise<number> {
-    const parent_path = path.dirname(file_path);
-    let absolute_path_query_all = `${parent_path}/*`;
-
-    if (path.basename(file_path) == 'storage') {
-      let pattern = '/*';
-
-      if (file_path.endsWith('/')) {
-        pattern = '*';
-      }
-
-      absolute_path_query_all = `${file_path}${pattern}`;
-    }
-
-    const total_num_items = (
-      await fg(`${absolute_path_query_all}`, {
-        onlyFiles: true,
-        deep: 0,
-      })
-    ).length;
-
-    return total_num_items;
   }
 
   UnixToFileTime(timeMs: number): number {
