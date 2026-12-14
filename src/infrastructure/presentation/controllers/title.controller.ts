@@ -85,6 +85,13 @@ export class TitleController {
     return this.readTitleFile(titleId, 'ports.json', {});
   }
 
+  @Get('/offers')
+  @ApiParam({ name: 'titleId', example: '4D5307E6' })
+  @Header('content-type', 'application/json')
+  async getTitleOffers(@Param('titleId') titleId: string) {
+    return this.readTitleFile(titleId, 'offers.json', []);
+  }
+
   private async readTitleFile(
     titleId: string,
     fileName: string,
