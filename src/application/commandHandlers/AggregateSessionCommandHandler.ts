@@ -4,8 +4,7 @@ import { AggregateSessionCommand } from '../commands/AggregateSessionCommand';
 import ISessionRepository, {
   ISessionRepositorySymbol,
 } from 'src/domain/repositories/ISessionRepository';
-import axios, { AxiosRequestConfig, ResponseType } from 'axios';
-import { AxiosResponse } from 'axios';
+import axios from 'axios';
 import IPlayerRepository, {
   IPlayerRepositorySymbol,
 } from 'src/domain/repositories/IPlayerRepository';
@@ -20,7 +19,11 @@ import UserSetting, {
   XUserSetting,
 } from 'src/domain/value-objects/UserSetting';
 
+// Titles missing from x360db
 const title_name_cache = new Map<string, string>();
+const title_retry_at = new Map<string, number>();
+
+const TITLE_RETRY_DELAY_MS = 60_000;
 
 const X360DB_URL = 'https://xenia-manager.github.io/x360db/titles';
 
@@ -75,56 +78,41 @@ export class AggregateSessionCommandHandler implements ICommandHandler<Aggregate
     logger.setContext(AggregateSessionCommand.name);
   }
 
-  async downloadContent<T>(
-    url: string,
-    type: ResponseType,
-    timeout?: number,
-  ): Promise<T | undefined> {
-    let axios_response: AxiosResponse<T> = undefined;
-
-    const config: AxiosRequestConfig = {
-      method: 'GET',
-      url: url,
-      responseType: type,
-      timeout: timeout,
-    };
-
-    await axios
-      .request(config)
-      .then((response) => {
-        axios_response = response;
-      })
-      .catch((error) => {
-        if (error.response) {
-          this.logger.error(`Failed ${url}`);
-        } else if (error.request) {
-          this.logger.error(`Failed ${url}`);
-        } else {
-          this.logger.error(`Failed ${url}`);
-        }
-
-        this.logger.error(`${error.message}\n`);
-      });
-
-    return axios_response?.data;
-  }
-
   async getTitleName(titleId: string): Promise<string> {
     if (title_name_cache.has(titleId)) {
       return title_name_cache.get(titleId);
     }
 
-    const info = await this.downloadContent<TitleInfo>(
-      `${X360DB_URL}/${titleId}/info.json`,
-      'json',
-      1000,
-    );
+    if (Date.now() < (title_retry_at.get(titleId) ?? 0)) {
+      return '';
+    }
 
-    const title: string = info?.title?.full || info?.title?.reduced || '';
+    const url = `${X360DB_URL}/${titleId}/info.json`;
 
-    // Don't cache empty response
+    let title = '';
+
+    try {
+      const { data } = await axios.get<TitleInfo>(url, { timeout: 1000 });
+
+      title = data?.title?.full || data?.title?.reduced || '';
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      this.logger.warn(`Failed ${url}: ${message}`);
+
+      if (!axios.isAxiosError(error) || error.response?.status !== 404) {
+        title_retry_at.set(titleId, Date.now() + TITLE_RETRY_DELAY_MS);
+        return '';
+      }
+    }
+
+    title_retry_at.delete(titleId);
+    title_name_cache.set(titleId, title);
+
     if (title) {
-      title_name_cache.set(titleId, title);
+      const titles = [...title_name_cache.values()].filter(Boolean);
+      this.logger.verbose(
+        `Recent Games (${titles.length}): ${titles.join(', ')}`,
+      );
     }
 
     return title;
@@ -417,13 +405,6 @@ export class AggregateSessionCommandHandler implements ICommandHandler<Aggregate
       };
 
       titles.Titles[index].sessions.push(data);
-    }
-
-    this.logger.verbose(`Title Name Cache Count: ${title_name_cache.size}`);
-
-    this.logger.verbose('Recent Games:');
-    for (const title_name of title_name_cache.values()) {
-      this.logger.verbose(title_name);
     }
 
     return JSON.stringify(titles);
