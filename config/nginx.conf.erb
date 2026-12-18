@@ -76,6 +76,7 @@ http {
 
         # Rate Limit
         limit_req zone=req_zone burst=20 nodelay;
+        limit_req_status 429;
         
         # Path to static content
         set $root_static_content /app/dist/src/public;
@@ -128,7 +129,6 @@ http {
         }
 
         # redirect server error pages to the static page /50x.html
-        # e.g. rate limiting
         error_page   500 502 503 504  /50x.html;
         location = /50x.html {
             root  $root_static_content;
