@@ -840,7 +840,7 @@
     "titleId": "4D5307DC",
     "artwork": "4D5307DC",
     "systemlink": "partial",
-    "comments": "Systemlink works without a server.\n\nGame runs very slow."
+    "comments": "Systemlink works without a server."
   },
   {
     "name": "Crackdown 2",
@@ -1773,7 +1773,7 @@
     "titleId": "545408A7",
     "artwork": "545408A7",
     "public": "working",
-    "comments": "Must complete prologue, download gamesave in xenia discord server in `game-saves-only`.\n\nUnstable and often crashes.",
+    "comments": "Must complete prologue to access online.",
     "others": "[Solo Session](https://www.youtube.com/watch?v=lap7liW6pco)"
   },
   {
@@ -2376,6 +2376,12 @@
     "name": "Madballs Babo: Invasion",
     "titleId": "584109C8",
     "artwork": "584109C8",
+    "local": "working"
+  },
+  {
+    "name": "Magic 2013",
+    "titleId": "58411213",
+    "artwork": "58411213",
     "local": "working"
   },
   {
@@ -4414,7 +4420,7 @@
     "artwork": "555307D6",
     "public": "partial",
     "systemlink": "working",
-    "comments": "Systemlink works without a server.\n\nUsually crashes before accessing main menu."
+    "comments": "Systemlink works without a server."
   },
   {
     "name": "Tom Clancy's Rainbow Six: Vegas 2",
