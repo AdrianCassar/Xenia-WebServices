@@ -1,7 +1,8 @@
 import InvalidValueError from '../InvalidValueError';
 import { TinyTypeOf } from 'tiny-types';
 
-export const XNKID_ONLINE: bigint = 0xaen;
+export const XNKID_MASK: bigint = 0xf0n;
+export const XNKID_ONLINE_PEER: bigint = 0x80n;
 export const XNKID_SYSTEM_LINK: bigint = 0x00n;
 export const XNKID_SERVER: bigint = 0xc0n;
 
@@ -21,11 +22,11 @@ export default class SessionId extends TinyTypeOf<string>() {
   }
 
   public GetSessionTypeMask(): bigint {
-    return (this.GetBigInt() >> 56n) & 0xffn;
+    return (this.GetBigInt() >> 56n) & XNKID_MASK;
   }
 
   public IsOnline(): boolean {
-    return this.GetSessionTypeMask() === XNKID_ONLINE;
+    return this.GetSessionTypeMask() === XNKID_ONLINE_PEER;
   }
 
   public IsSystemLink(): boolean {

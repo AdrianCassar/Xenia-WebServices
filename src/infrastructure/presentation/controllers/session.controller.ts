@@ -609,10 +609,14 @@ export class SessionController {
     const qosPath = join(process.cwd(), 'qos', titleId, sessionId);
 
     if (existsSync(qosPath)) {
-      this.logger.verbose(`${session_id.GetTypeString()}: Updating QoS Data.`);
+      this.logger.verbose(
+        `${session_id.GetTypeString()}: Updating QoS Data for ${titleId}/${session_id.value}.`,
+      );
     } else {
       await mkdir(join(process.cwd(), 'qos', titleId), { recursive: true });
-      this.logger.verbose(`${session_id.GetTypeString()}: Saving QoS Data.`);
+      this.logger.verbose(
+        `${session_id.GetTypeString()}: Saving QoS Data for ${titleId}/${session_id.value}.`,
+      );
     }
 
     // always write QoS data to ensure data is updated.
