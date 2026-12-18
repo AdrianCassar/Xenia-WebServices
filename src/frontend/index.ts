@@ -7,7 +7,7 @@ let serverStartTime: Date | null = null;
 let table_loaded = false;
 
 const ARTWORK_URL = 'https://xenia-manager.github.io/x360db/titles';
-const PLACEHOLDER_ICON = 'assets/xbox.svg';
+const PLACEHOLDER_ICON = 'assets/controller.svg';
 const PLACEHOLDER_GAMERPIC = 'assets/gamerpic.svg';
 
 function escapeHtml(value: unknown): string {
@@ -184,7 +184,7 @@ function renderSessions(sessionsData: SessionsResponse): string {
 
   if (!cards.length) {
     return `<div class="empty">
-      <img src="assets/xbox.svg" alt="" width="48" height="48">
+      <img src="assets/controller.svg" alt="" width="48" height="48">
       <h2>No active sessions</h2>
       <p>Sessions appear here when players host a game online.</p>
     </div>`;

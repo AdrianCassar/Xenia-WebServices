@@ -18,7 +18,7 @@ interface CompatGame {
 }
 
 const ARTWORK_URL = 'https://xenia-manager.github.io/x360db/titles';
-const PLACEHOLDER_ICON = 'assets/xbox.svg';
+const PLACEHOLDER_ICON = 'assets/controller.svg';
 
 const COLUMNS: CompatColumn[] = ['public', 'local', 'onlyLocal', 'systemlink'];
 
