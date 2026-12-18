@@ -64,6 +64,12 @@ http {
         "~^[^/]+\.herokuapp\.com/(index(\.html)?|compatibility(\.html)?)?$" 1;
     }
 
+    # Block apps using OkHttp's default user agent.
+    map $http_user_agent $blocked_client {
+        default 0;
+        "~*^okhttp/" 1;
+    }
+
     upstream backend_server {
         server unix:/tmp/nginx.socket fail_timeout=0;
     }
@@ -80,6 +86,10 @@ http {
         
         # Path to static content
         set $root_static_content /app/dist/src/public;
+
+        if ($blocked_client) {
+            return 403;
+        }
 
         if ($redirect_to_new_domain) {
             return 301 https://openxbl.org$request_uri;
