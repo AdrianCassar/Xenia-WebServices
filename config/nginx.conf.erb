@@ -57,6 +57,13 @@ http {
         ~^text/html epoch;
     }
 
+    # Redirect site pages on the old Heroku domain to the new domain.
+    # API requests aren't redirected, since existing Xenia clients still use the old domain.
+    map $host$uri $redirect_to_new_domain {
+        default 0;
+        "~^[^/]+\.herokuapp\.com/(index(\.html)?|compatibility(\.html)?)?$" 1;
+    }
+
     upstream backend_server {
         server unix:/tmp/nginx.socket fail_timeout=0;
     }
@@ -72,6 +79,10 @@ http {
         
         # Path to static content
         set $root_static_content /app/dist/src/public;
+
+        if ($redirect_to_new_domain) {
+            return 301 https://openxbl.org$request_uri;
+        }
 
         # Uncomment this if statement to force SSL/redirect http -> https
         if ($http_x_forwarded_proto != "https") {
