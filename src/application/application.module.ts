@@ -20,7 +20,6 @@ import { LeaveSessionCommandHandler } from './commandHandlers/LeaveSessionComman
 import { MigrateSessionCommandHandler } from './commandHandlers/MigrateSessionCommandHandler';
 import { ModifySessionCommandHandler } from './commandHandlers/ModifySessionCommandHandler';
 import { SetPlayerSessionIdCommandHandler } from './commandHandlers/SetPlayerSessionIdCommandHandler';
-import { UpdateLeaderboardCommandHandler } from './commandHandlers/UpdateLeaderboardCommandHandler';
 import { ReadLeaderboardsQueryHandler } from './queryHandlers/ReadLeaderboardsQueryHandler';
 import { EnumerateLeaderboardsQueryHandler } from './queryHandlers/EnumerateLeaderboardsQueryHandler';
 import { EstimateRankQueryHandler } from './queryHandlers/EstimateRankQueryHandler';
@@ -69,7 +68,6 @@ export const commandHandlers = [
   DeleteSessionCommandHandler,
   DeleteSessionsCommandHandler,
   SetPlayerSessionIdCommandHandler,
-  UpdateLeaderboardCommandHandler,
   MigrateSessionCommandHandler,
   AddSessionContextCommandHandler,
   HeartbeatSessionCommandHandler,

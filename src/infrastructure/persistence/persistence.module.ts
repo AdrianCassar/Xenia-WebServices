@@ -1,11 +1,6 @@
 import { Module } from '@nestjs/common';
 import PersistenceSettings from './settings/PersistenceSettings';
 import { MongooseModule } from '@nestjs/mongoose';
-import { ILeaderboardRepositorySymbol } from 'src/domain/repositories/ILeaderboardRepository';
-import LeaderboardRepository from './repositories/LeaderboardRepository';
-import LeaderboardPersistenceMapper from './mappers/LeaderboardPersistenceMapper';
-import LeaderboardDomainMapper from './mappers/LeaderboardDomainMapper';
-import { Leaderboard, LeaderboardSchema } from './models/LeaderboardSchema';
 import { IPlayerRepositorySymbol } from 'src/domain/repositories/IPlayerRepository';
 import PlayerRepository from './repositories/PlayerRepository';
 import PlayerPersistenceMapper from './mappers/PlayerPersistenceMapper';
@@ -27,7 +22,6 @@ const persistenceSettings = new PersistenceSettings().get();
     MongooseModule.forRoot(persistenceSettings.mongoURI, { dbName: 'xenia' }),
     MongooseModule.forFeature([
       { name: Session.name, schema: SessionSchema },
-      { name: Leaderboard.name, schema: LeaderboardSchema },
       { name: Player.name, schema: PlayerSchema },
       { name: PlayerStats.name, schema: PlayerStatsSchema },
     ]),
@@ -39,13 +33,6 @@ const persistenceSettings = new PersistenceSettings().get();
     },
     SessionPersistenceMapper,
     SessionDomainMapper,
-
-    {
-      provide: ILeaderboardRepositorySymbol,
-      useClass: LeaderboardRepository,
-    },
-    LeaderboardPersistenceMapper,
-    LeaderboardDomainMapper,
 
     {
       provide: IPlayerRepositorySymbol,
@@ -60,7 +47,6 @@ const persistenceSettings = new PersistenceSettings().get();
   ],
   exports: [
     ISessionRepositorySymbol,
-    ILeaderboardRepositorySymbol,
     IPlayerRepositorySymbol,
     IPlayersStatsSymbol,
   ],
