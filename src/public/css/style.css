@@ -443,6 +443,15 @@ h1 {
 
 .copy-xuid-btn.copied .icon-check {
     display: block;
+    stroke-width: 3;
+    stroke-dasharray: 1;
+    animation: draw-check 0.25s ease-out;
+}
+
+@keyframes draw-check {
+    from {
+        stroke-dashoffset: 1;
+    }
 }
 
 .copy-xuid-btn:hover {
@@ -1043,7 +1052,8 @@ h1 {
 
 @media (prefers-reduced-motion: reduce) {
     .sk,
-    .live-dot {
+    .live-dot,
+    .copy-xuid-btn.copied .icon-check {
         animation: none;
     }
 }
