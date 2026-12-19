@@ -19,24 +19,6 @@ function escapeHtml(value: unknown): string {
     .replace(/'/g, '&#39;');
 }
 
-function titleSerial(titleId?: string): string | null {
-  if (!titleId || !/^[0-9a-f]{8}$/i.test(titleId)) {
-    return null;
-  }
-
-  const prefix = [titleId.slice(0, 2), titleId.slice(2, 4)].map((byte) =>
-    parseInt(byte, 16),
-  );
-
-  if (!prefix.every((code) => code >= 0x41 && code <= 0x5a)) {
-    return null;
-  }
-
-  const number = parseInt(titleId.slice(4), 16);
-
-  return `${String.fromCharCode(...prefix)}-${String(number).padStart(3, '0')}`;
-}
-
 function setText(id: string, text: string | number): void {
   const element = document.getElementById(id);
 
