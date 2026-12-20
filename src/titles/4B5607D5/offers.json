@@ -13,6 +13,7 @@
         "purchase_quantity": 0,
         "points_price": 0,
         "offer_name": "Champion Jockey: G1 Jockey & Gallop Racer Content",
-        "sell_text": ""
+        "sell_text": "",
+        "currency_price": ""
     }
 ]

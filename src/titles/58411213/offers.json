@@ -13,6 +13,7 @@
         "purchase_quantity": 0,
         "points_price": 0,
         "offer_name": "Duels of the Planeswalkers 2013 Content",
-        "sell_text": ""
+        "sell_text": "",
+        "currency_price": ""
     }
 ]
