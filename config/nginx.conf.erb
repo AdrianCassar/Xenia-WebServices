@@ -64,6 +64,14 @@ http {
         "~^[^/]+\.herokuapp\.com/(index(\.html)?|compatibility(\.html)?)?$" 1;
     }
 
+    # Redirect duplicate page URLs to the clean URL.
+    # Uses $request_uri as $uri changes to /index.html internally, which would cause a redirect loop.
+    map $request_uri $clean_page {
+        default "";
+        "~^/index(\.html)?/?(\?|$)" /;
+        "~^/compatibility(\.html/?|/)(\?|$)" /compatibility;
+    }
+
     # Block apps using OkHttp's default user agent.
     map $http_user_agent $blocked_client {
         default 0;
@@ -95,9 +103,17 @@ http {
             return 301 https://openxbl.org$request_uri;
         }
 
+        if ($host = www.openxbl.org) {
+            return 301 https://openxbl.org$request_uri;
+        }
+
         # Uncomment this if statement to force SSL/redirect http -> https
         if ($http_x_forwarded_proto != "https") {
             return 301 https://$host$request_uri;
+        }
+
+        if ($clean_page) {
+            return 301 https://$host$clean_page$is_args$args;
         }
 
         location / {
