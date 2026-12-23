@@ -13,6 +13,7 @@ http {
     gzip_comp_level 2;
     gzip_min_length 512;
     gzip_proxied any; # Heroku router sends Via header
+    gzip_types text/css text/javascript application/javascript application/json image/svg+xml;
 
     # Trusted Proxy
     set_real_ip_from 10.0.0.0/8;
