@@ -23,6 +23,7 @@ import { SetPlayerSessionIdCommandHandler } from './commandHandlers/SetPlayerSes
 import { ReadLeaderboardsQueryHandler } from './queryHandlers/ReadLeaderboardsQueryHandler';
 import { EnumerateLeaderboardsQueryHandler } from './queryHandlers/EnumerateLeaderboardsQueryHandler';
 import { EstimateRankQueryHandler } from './queryHandlers/EstimateRankQueryHandler';
+import { FindConsolePlayersQueryHandler } from './queryHandlers/FindConsolePlayersQueryHandler';
 import { FindPlayerQueryHandler } from './queryHandlers/FindPlayerQueryHandler';
 import { GetPlayerQueryHandler } from './queryHandlers/GetPlayerQueryHandler';
 import { GetSessionsQueryHandler } from './queryHandlers/GetSessionQueryHandler';
@@ -43,6 +44,7 @@ import { WriteStatsCommandHandler } from './commandHandlers/WriteStatsCommandHan
 export const queryHandlers = [
   GetSessionsQueryHandler,
   SessionSearchQueryHandler,
+  FindConsolePlayersQueryHandler,
   FindPlayerQueryHandler,
   GetPlayerQueryHandler,
   GetPlayersQueryHandler,

@@ -13,6 +13,6 @@ export class DeleteSessionCommand {
 export class DeleteSessionsCommand {
   constructor(
     public readonly hostAddress: IpAddress,
-    public readonly macAddress?: MacAddress,
+    public readonly macAddress: MacAddress,
   ) {}
 }

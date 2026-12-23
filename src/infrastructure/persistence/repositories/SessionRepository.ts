@@ -48,13 +48,10 @@ export default class SessionRepository implements ISessionRepository {
   }
 
   public async findSessionsByIPAndMac(ip: IpAddress, mac: MacAddress) {
-    const query: Record<string, string> = { hostAddress: ip.value.toString() };
-
-    if (mac) {
-      query.macAddress = mac.value.toString();
-    }
-
-    const sessions = await this.SessionModel.find(query);
+    const sessions = await this.SessionModel.find({
+      hostAddress: ip.value,
+      macAddress: mac.value,
+    });
 
     if (!sessions) {
       return undefined;

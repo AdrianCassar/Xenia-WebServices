@@ -8,6 +8,7 @@ import PlayerPersistenceMapper from '../mappers/PlayerPersistenceMapper';
 import { PlayerDocument } from '../models/PlayerSchema';
 import Xuid from 'src/domain/value-objects/Xuid';
 import IpAddress from 'src/domain/value-objects/IpAddress';
+import MacAddress from 'src/domain/value-objects/MacAddress';
 import Gamertag from 'src/domain/value-objects/Gamertag';
 
 @Injectable()
@@ -69,16 +70,28 @@ export default class PlayerRepository implements IPlayerRepository {
     return this.playerDomainMapper.mapToDomainModel(player);
   }
 
+  // Workaround: Guess that it's the most recently active player.
   public async findByAddress(ip: IpAddress): Promise<Player> {
     const player = await this.PlayerModel.findOne({
       hostAddress: ip.value,
-    });
+    }).sort({ updatedAt: -1 });
 
     if (!player) {
       return undefined;
     }
 
     return this.playerDomainMapper.mapToDomainModel(player);
+  }
+
+  public async findByConsole(ip: IpAddress, mac: MacAddress) {
+    const players_docs = await this.PlayerModel.find({
+      hostAddress: ip.value,
+      macAddress: mac.value,
+    });
+
+    return players_docs.map((document) => {
+      return this.playerDomainMapper.mapToDomainModel(document);
+    });
   }
 
   public async DeleteAllMyProfilesByAddress(ip: IpAddress): Promise<Player[]> {

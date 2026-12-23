@@ -73,13 +73,9 @@ export class DeleteSessionsCommandHandler implements ICommandHandler<DeleteSessi
   }
 
   async execute(command: DeleteSessionsCommand) {
-    let msg = 'Deleting all session(s) from ' + command.hostAddress.value;
-
-    if (command.macAddress) {
-      msg += ' - ' + command.macAddress.value.toString();
-    }
-
-    this.logger.debug(msg);
+    this.logger.debug(
+      `Deleting all session(s) from ${command.hostAddress.value} - ${command.macAddress.value}`,
+    );
 
     const sessions = await this.repository.findSessionsByIPAndMac(
       command.hostAddress,

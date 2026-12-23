@@ -1,13 +1,13 @@
 import { ConsoleLogger, Controller, Get } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiParam, ApiQuery, ApiTags } from '@nestjs/swagger';
-import { Delete, Param, Query } from '@nestjs/common';
+import { ApiParam, ApiTags } from '@nestjs/swagger';
+import { Delete, Param } from '@nestjs/common';
 import IpAddress from 'src/domain/value-objects/IpAddress';
 import MacAddress from 'src/domain/value-objects/MacAddress';
 import { DeleteSessionsCommand } from 'src/application/commands/DeleteSessionCommand';
 import { RealIP } from 'nestjs-real-ip';
 import { ProcessClientAddressCommand } from 'src/application/commands/ProcessClientAddressCommand';
-import { FindPlayerQuery } from 'src/application/queries/FindPlayerQuery';
+import { FindConsolePlayersQuery } from 'src/application/queries/FindConsolePlayersQuery';
 import Player from 'src/domain/aggregates/Player';
 import { UpdatePlayerCommand } from 'src/application/commands/UpdatePlayerCommand';
 import SessionId from 'src/domain/value-objects/SessionId';
@@ -34,35 +34,25 @@ export class XNetController {
     return { address: ipv4 };
   }
 
-  @Delete(['/DeleteSessions/:macAddress', '/DeleteSessions'])
-  @ApiQuery({ name: 'hostAddress', description: 'IP Address', required: false })
-  @ApiParam({ name: 'macAddress', description: 'Mac Address', required: false })
+  @Delete('/DeleteSessions/:macAddress')
+  @ApiParam({ name: 'macAddress', description: 'Mac Address' })
   async deleteAllSessions(
     @RealIP() ip: string,
-    @Query('hostAddress') hostAddress?: string,
-    @Param('macAddress') macAddress?: string,
+    @Param('macAddress') macAddress: string,
   ) {
-    let ipv4 = hostAddress ? hostAddress : ip;
-
-    ipv4 = await this.commandBus.execute(new ProcessClientAddressCommand(ipv4));
-
-    let mac: MacAddress = null;
-
-    try {
-      mac = new MacAddress(macAddress);
-    } catch {
-      this.logger.debug('Deleting session(s) based on IP!');
-    }
-
-    await this.commandBus.execute(
-      new DeleteSessionsCommand(new IpAddress(ipv4), mac),
+    const ipv4 = new IpAddress(
+      await this.commandBus.execute(new ProcessClientAddressCommand(ip)),
     );
 
-    const player: Player = await this.queryBus.execute(
-      new FindPlayerQuery(new IpAddress(ipv4)),
+    const mac = new MacAddress(macAddress);
+
+    await this.commandBus.execute(new DeleteSessionsCommand(ipv4, mac));
+
+    const players: Player[] = await this.queryBus.execute(
+      new FindConsolePlayersQuery(ipv4, mac),
     );
 
-    if (player) {
+    for (const player of players) {
       const default_state = new StateFlag(
         StateFlags.ONLINE | StateFlags.JOINABLE | StateFlags.PLAYING,
       );
