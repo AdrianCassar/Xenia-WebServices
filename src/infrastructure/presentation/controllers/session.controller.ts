@@ -205,6 +205,19 @@ export class SessionController {
     @Param('sessionId') sessionId: string,
     @Body() request: MigrateSessionRequest,
   ) {
+    let xuid: Xuid;
+
+    try {
+      xuid = new Xuid(request.xuid);
+    } catch {
+      throw new BadRequestException(`Invalid XUID ${request.xuid}.`);
+    }
+
+    // Only the new host can migrate a session.
+    if (xuid.value === '0'.repeat(16)) {
+      throw new BadRequestException('The XUID of the new host is required.');
+    }
+
     const session: Session = await this.queryBus.execute(
       new GetSessionQuery(new TitleId(titleId), new SessionId(sessionId)),
     );
@@ -217,7 +230,7 @@ export class SessionController {
       new MigrateSessionCommand(
         new TitleId(titleId),
         new SessionId(sessionId),
-        request.xuid ? new Xuid(request.xuid) : undefined,
+        xuid,
         new IpAddress(request.hostAddress),
         new MacAddress(request.macAddress),
         request.port,
@@ -228,22 +241,24 @@ export class SessionController {
       throw new NotFoundException(`Session ${sessionId} was not found.`);
     }
 
-    if (request.xuid) {
-      const player: Player = await this.queryBus.execute(
-        new GetPlayerQuery(new Xuid(request.xuid)),
-      );
+    const player: Player = await this.queryBus.execute(
+      new GetPlayerQuery(xuid),
+    );
 
-      const flags = new SessionFlags(session.flags.value);
+    const flags = new SessionFlags(session.flags.value);
 
-      if (player && flags.isAdvertised) {
-        player.setSession(newSession.id);
-
-        await this.commandBus.execute(
-          new UpdatePlayerCommand(player.xuid, player),
-        );
-      } else {
-        this.logger.verbose(`Skip updating presence`);
+    if (player && flags.isAdvertised) {
+      if (flags.isFriendsOnly) {
+        player.state.setFriendsOnly();
       }
+
+      player.setSession(newSession.id);
+
+      await this.commandBus.execute(
+        new UpdatePlayerCommand(player.xuid, player),
+      );
+    } else {
+      this.logger.verbose(`Skip updating presence`);
     }
 
     return this.sessionMapper.mapToPresentationModel(newSession);

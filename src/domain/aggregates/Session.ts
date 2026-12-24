@@ -140,8 +140,16 @@ export default class Session {
       }
     }
 
+    // The new host sends its own.
+    const properties = props.session.properties.filter(
+      (prop) =>
+        prop.id !== XProperty.GAMER_PUID &&
+        prop.id !== XProperty.GAMER_HOSTNAME,
+    );
+
     const newSession = new Session({
       ...props.session.props,
+      properties,
       id: new SessionId(this.GenerateSessionId()),
       xuid: props.xuid,
       hostAddress: props.hostAddress,
