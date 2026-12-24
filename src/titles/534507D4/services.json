@@ -1,4 +1,11 @@
 {
+  "services": [
+    {
+      "service_id": "534507D4",
+      "address": "127.0.0.1",
+      "port": 1215
+    }
+  ],
   "querysearch": [
     {
       "address": "127.0.0.1",
