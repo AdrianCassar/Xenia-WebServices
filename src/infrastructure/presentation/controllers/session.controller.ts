@@ -289,8 +289,9 @@ export class SessionController {
       this.logger.debug(
         `Client ${ipv4} attempted to delete session created by ${session.hostAddress.value}`,
       );
-      this.logger.debug(`Session ${sessionId} will not be deleted.`);
-      return;
+      throw new ForbiddenException(
+        `Session ${sessionId} is hosted from a different address.`,
+      );
     }
 
     const deleted_session: Session = await this.commandBus.execute(
